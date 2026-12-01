@@ -2296,6 +2296,300 @@
             font-weight: 700;
         }
 
+        /* Wicture 2.4: Push Nudge, Monthly Recap, Memory Card & People Rail */
+        .feed-highlight-card {
+            margin: 0 12px 10px;
+            padding: 13px 14px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feed-highlight-card.monthly {
+            background: linear-gradient(135deg, rgba(var(--color-teal-500-rgb), 0.09), rgba(217, 119, 6, 0.06)), var(--color-surface);
+            border-color: rgba(var(--color-teal-500-rgb), 0.24);
+        }
+
+        .feed-highlight-card.memory {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.07), rgba(var(--color-teal-500-rgb), 0.04)), var(--color-surface);
+        }
+
+        .feed-highlight-thumb {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+            cursor: pointer;
+            border: 1px solid var(--color-card-border);
+        }
+
+        .feed-highlight-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .feed-highlight-eyebrow {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-primary);
+            margin-bottom: 2px;
+        }
+
+        .feed-highlight-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--color-text);
+            line-height: 1.25;
+        }
+
+        .feed-highlight-sub {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            line-height: 1.35;
+            margin-top: 2px;
+        }
+
+        .feed-highlight-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Explore Suggested / New People Rail */
+        .explore-people-section {
+            padding: 0 12px 14px;
+        }
+
+        .explore-people-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 0 2px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--color-text-secondary);
+        }
+
+        .explore-people-rail {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .explore-people-rail::-webkit-scrollbar { display: none; }
+
+        .explore-person-card {
+            flex: 0 0 124px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: 16px;
+            padding: 12px 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .explore-person-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .explore-person-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .explore-person-name {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--color-text);
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+
+        .explore-person-sub {
+            font-size: 10.5px;
+            color: var(--color-text-secondary);
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .explore-follow-btn {
+            width: 100%;
+            border: none;
+            background: var(--color-primary);
+            color: #ffffff;
+            border-radius: var(--radius-full);
+            padding: 6px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 2px;
+        }
+
+        .explore-follow-btn.following {
+            background: var(--color-surface-subtle);
+            color: var(--color-text-secondary);
+            border: 1px solid var(--color-card-border);
+        }
+
+        /* Upload Crop & Analog Filter Controls */
+        .upload-edit-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            background: var(--color-surface-subtle);
+            border: 1px solid var(--color-card-border);
+            border-radius: 14px;
+        }
+
+        .upload-edit-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .upload-edit-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--color-text-secondary);
+            flex-shrink: 0;
+        }
+
+        .upload-edit-pills {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .upload-edit-pill {
+            border: 1px solid var(--color-card-border);
+            background: var(--color-surface);
+            color: var(--color-text-secondary);
+            padding: 4px 9px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 140ms;
+        }
+
+        .upload-edit-pill.active {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: #ffffff;
+        }
+
+        /* Comment Likes */
+        .comment-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 3px;
+        }
+
+        .comment-like-btn {
+            border: none;
+            background: none;
+            color: var(--color-text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 1px 4px;
+            border-radius: 6px;
+        }
+
+        .comment-like-btn.liked {
+            color: var(--color-error);
+        }
+
+        /* Chat Read Ticks & Delete Action */
+        .msg-meta-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .msg-read-tick {
+            font-size: 10px;
+            letter-spacing: -1.5px;
+            color: var(--color-text-secondary);
+        }
+
+        .msg-read-tick.read {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .msg-del-btn {
+            border: none;
+            background: none;
+            color: var(--color-text-secondary);
+            font-size: 11px;
+            cursor: pointer;
+            padding: 0 3px;
+            opacity: 0.65;
+            line-height: 1;
+        }
+
+        .msg-del-btn:hover { opacity: 1; color: var(--color-error); }
+
+        /* Legal / Privacy Footer Link */
+        .legal-link-btn {
+            background: none;
+            border: none;
+            color: var(--color-text-secondary);
+            font-size: 11.5px;
+            font-family: inherit;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            padding: 4px;
+        }
+
+        .legal-link-btn:hover { color: var(--color-primary); }
+
+        #legalModal { z-index: 1030; }
+
         /* Messages */
         .messages-list {
             padding: 0;
@@ -2980,7 +3274,10 @@
                 <span id="pullToRefreshText">Ziehen zum Aktualisieren</span>
             </div>
             <div class="weekly-banner" id="weeklyBanner"></div>
+            <div id="pushNudgeCard"></div>
+            <div id="monthlyRecapCard"></div>
             <div id="weeklyRecapCard"></div>
+            <div id="memoryCard"></div>
             <div class="weekly-checkin-rail-wrap" id="weeklyCheckinRail"></div>
             <div class="feed-filter-bar" id="feedFilterBar"></div>
             <div id="feedContainer"></div>
@@ -2991,6 +3288,7 @@
                 <h2>Entdecken</h2>
                 <p id="exploreSubtitle">Die schönsten Wochenmomente der Community</p>
             </div>
+            <div id="explorePeopleSection"></div>
             <div class="explore-grid" id="exploreGrid"></div>
         </div>
 
@@ -3365,6 +3663,49 @@
                 </div>
                 <button type="submit" id="saveNewPasswordBtn" class="btn btn-primary" style="width: 100%;">Passwort speichern</button>
             </form>
+
+            <div style="text-align: center; margin-top: 14px;">
+                <button type="button" class="legal-link-btn" onclick="openLegalModal()">Impressum &amp; Datenschutz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal / Privacy Modal -->
+    <div id="legalModal" class="dialog-backdrop" onclick="if (event.target === this) closeLegalModal()">
+        <div class="dialog-card auth-dialog-card" style="text-align: left;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                <h2 style="font-size: 18px; font-weight: 700;">Impressum &amp; Datenschutz</h2>
+                <button type="button" class="btn-icon" onclick="closeLegalModal()" aria-label="Schließen" style="width: 32px; height: 32px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div style="font-size: 13px; line-height: 1.55; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <strong style="color: var(--color-text); display: block; margin-bottom: 3px;">Über Wicture</strong>
+                    Wicture ist ein privates, werbefreies Slow-Social-Projekt für Freunde und Familie. Keine Werbung, kein Tracking, kein Verkauf von Daten.
+                </div>
+                <div>
+                    <strong style="color: var(--color-text); display: block; margin-bottom: 3px;">Kontakt &amp; Verantwortlicher</strong>
+                    Jannik · E-Mail: <a href="mailto:webmaster@wicture.app" style="color: var(--color-primary);">webmaster@wicture.app</a>
+                </div>
+                <div>
+                    <strong style="color: var(--color-text); display: block; margin-bottom: 3px;">Welche Daten gespeichert werden</strong>
+                    Dein Benutzerprofil (Name, Benutzername, E-Mail, optional Avatar &amp; Bio), deine wöchentlichen Fotos, Kommentare, Likes/Reaktionen, Follower sowie Direktnachrichten werden über <strong>Supabase</strong> gespeichert. Passwörter werden ausschließlich verschlüsselt (bcrypt-Hash) abgelegt und sind für niemanden im Klartext einsehbar.
+                </div>
+                <div>
+                    <strong style="color: var(--color-text); display: block; margin-bottom: 3px;">Benachrichtigungen &amp; E-Mails</strong>
+                    Push-Benachrichtigungen und die wöchentliche Sonntags-Erinnerung sind freiwillig und lassen sich jederzeit direkt im Profil ein- oder ausschalten.
+                </div>
+                <div>
+                    <strong style="color: var(--color-text); display: block; margin-bottom: 3px;">Datenexport &amp; Löschung</strong>
+                    Du kannst alle deine eigenen Fotos jederzeit im Profil als ZIP-Archiv herunterladen. Für eine vollständige Account-Löschung genügt eine kurze Mail an <a href="mailto:webmaster@wicture.app" style="color: var(--color-primary);">webmaster@wicture.app</a>.
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 18px;" onclick="closeLegalModal()">Schließen</button>
         </div>
     </div>
 
@@ -3408,6 +3749,13 @@
 
         const REACTION_EMOJIS = ['🔥', '😍', '😂', '🤯'];
         const MOOD_TAGS = ['☕ Entspannt', '🌿 Draußen', '✨ Highlight', '🎉 Unterwegs', '🍽 Genuss', '🌧 Gemütlich'];
+        const MONTH_NAMES_DE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+        const ANALOG_FILTERS = {
+            none:  { label: 'Original',  css: 'none' },
+            warm:  { label: 'Warm Film', css: 'contrast(1.04) saturate(1.12) sepia(0.16) brightness(1.02)' },
+            bw:    { label: 'S/W',       css: 'grayscale(1) contrast(1.12) brightness(1.02)' },
+            matte: { label: 'Matte',     css: 'contrast(0.92) brightness(1.05) saturate(0.88) sepia(0.08)' }
+        };
         const VAPID_PUBLIC_KEY = 'BNDzAhw0sdnUsaxTYC1AX4qKQCv48QIGlmkSThik7B9lgvVL6a1kpuWuNB0-aRv6uQ4C2QXlZgLZiUc01rx_Lew';
 
         // --- App State ---
@@ -3420,11 +3768,16 @@
             following: new Set(),
             closeFriends: new Set(),
             followingProfiles: [],
+            suggestedUsers: [],
             reactionsByPost: {},
+            commentLikesMap: {},
+            currentCommentsList: [],
             feedFilter: 'all',
             profileTab: 'grid',
             lastProfileContext: null,
             chatReplyPost: null,
+            uploadCrop: 'original',
+            uploadFilter: 'none',
             weeklyReminderOptIn: true,
             pushEnabled: false,
             pushBusy: false,
@@ -4237,8 +4590,26 @@
                 </div>
 
                 <div id="uploadPreview" class="upload-preview ${safePreview ? 'active' : ''}">
-                    <div class="upload-preview-img">
-                        <img id="previewImage" src="${escapeHTML(safePreview)}" alt="Vorschau">
+                    <div class="upload-preview-img" id="uploadPreviewFrame">
+                        <img id="previewImage" src="${escapeHTML(safePreview)}" alt="Vorschau" style="${getUploadPreviewImgStyle()}">
+                    </div>
+                    <div class="upload-edit-bar">
+                        <div class="upload-edit-row">
+                            <span class="upload-edit-label">Format</span>
+                            <div class="upload-edit-pills" id="uploadCropPills">
+                                ${[['original', 'Original'], ['4:5', '4:5'], ['1:1', '1:1']].map(([id, label]) => `
+                                    <button type="button" class="upload-edit-pill ${state.uploadCrop === id ? 'active' : ''}" data-crop="${id}" onclick="setUploadCrop(this.dataset.crop)">${label}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="upload-edit-row">
+                            <span class="upload-edit-label">Look</span>
+                            <div class="upload-edit-pills" id="uploadFilterPills">
+                                ${Object.entries(ANALOG_FILTERS).map(([id, cfg]) => `
+                                    <button type="button" class="upload-edit-pill ${state.uploadFilter === id ? 'active' : ''}" data-filter="${id}" onclick="setUploadFilter(this.dataset.filter)">${cfg.label}</button>
+                                `).join('')}
+                            </div>
+                        </div>
                     </div>
                     <button type="button" class="prompt-chip-btn" onclick="applyWeeklyPromptToCaption()">✨ Impuls als Text übernehmen</button>
                     <textarea id="captionInput" class="upload-caption-input" maxlength="${CAPTION_MAX}" placeholder="Erzähl kurz, was dahintersteckt..." oninput="document.getElementById('captionCounter').textContent = this.value.length"></textarea>
@@ -4567,6 +4938,732 @@
             `;
         }
 
+        // --- Wicture 2.4: Push Nudge, Monthly Recap / Year Wrapped, Time Capsule Memory, Suggested People & Archive ZIP ---
+        function dismissPushNudge() {
+            try { localStorage.setItem('wicture_push_nudge_dismissed', '1'); } catch (e) {}
+            const el = document.getElementById('pushNudgeCard');
+            if (el) el.innerHTML = '';
+        }
+
+        function renderPushNudgeCard() {
+            const el = document.getElementById('pushNudgeCard');
+            if (!el) return;
+            if (!state.currentUser || state.pushEnabled) {
+                el.innerHTML = '';
+                return;
+            }
+            try {
+                if (localStorage.getItem('wicture_push_nudge_dismissed') === '1') {
+                    el.innerHTML = '';
+                    return;
+                }
+            } catch (e) {}
+            if (typeof Notification !== 'undefined' && Notification.permission === 'denied') {
+                el.innerHTML = '';
+                return;
+            }
+            const iosBrowser = isIosBrowserWithoutPwa();
+            if (!iosBrowser && !isWebPushSupported()) {
+                el.innerHTML = '';
+                return;
+            }
+
+            el.innerHTML = `
+                <div class="feed-highlight-card">
+                    <div style="font-size: 24px; line-height: 1; flex-shrink: 0;">🔔</div>
+                    <div class="feed-highlight-body">
+                        <div class="feed-highlight-eyebrow">Ruhige Benachrichtigungen</div>
+                        <div class="feed-highlight-title">${iosBrowser ? 'Als App sichern für Push-Nachrichten' : 'Nichts Wichtiges verpassen'}</div>
+                        <div class="feed-highlight-sub">${iosBrowser
+                            ? 'Tippe in Safari auf Teilen → „Zum Home-Bildschirm“, dann kannst du ruhige Pushs einschalten.'
+                            : 'Nur Chat, Kommentare, Anstupsen & Wochenstart – kein Like-Gebimmel.'}</div>
+                        <div class="feed-highlight-actions">
+                            ${iosBrowser
+                                ? `<button type="button" class="collage-btn story-btn" onclick="dismissPushNudge()">Verstanden</button>`
+                                : `<button type="button" class="collage-btn story-btn" onclick="togglePushNotifications()">Aktivieren</button>
+                                   <button type="button" class="collage-btn" onclick="dismissPushNudge()">Später</button>`}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getMonthlyRecapContext() {
+            const now = new Date();
+            const day = now.getDate();
+            const month = now.getMonth(); // 0..11
+            const year = now.getFullYear();
+
+            // Jahres-Wrapped zwischen 20. Dez und 7. Jan
+            if ((month === 11 && day >= 20) || (month === 0 && day <= 7)) {
+                const targetYear = month === 0 ? year - 1 : year;
+                return {
+                    mode: 'year',
+                    key: `year_${targetYear}`,
+                    year: targetYear,
+                    label: `Wicture Wrapped ${targetYear}`,
+                    eyebrow: `✨ Jahresrückblick ${targetYear}`
+                };
+            }
+
+            // Monatsrückblick an den ersten 10 Tagen jedes Monats (z. B. 1. Dezember -> November!)
+            if (day <= 10) {
+                const prevDate = new Date(year, month - 1, 1);
+                const pYear = prevDate.getFullYear();
+                const pMonth = prevDate.getMonth();
+                return {
+                    mode: 'month',
+                    key: `month_${pYear}_${pMonth + 1}`,
+                    year: pYear,
+                    monthIndex: pMonth,
+                    monthName: MONTH_NAMES_DE[pMonth],
+                    label: `Dein ${MONTH_NAMES_DE[pMonth]} ${pYear}`,
+                    eyebrow: `🗓️ Monatsrückblick · ${MONTH_NAMES_DE[pMonth]}`
+                };
+            }
+            return null;
+        }
+
+        function dismissMonthlyRecap(key) {
+            try { localStorage.setItem('wicture_monthly_dismissed_' + key, '1'); } catch (e) {}
+            const el = document.getElementById('monthlyRecapCard');
+            if (el) el.innerHTML = '';
+        }
+
+        function getPostsForRecapContext(ctx, ownOnly = false) {
+            if (!ctx || !state.currentUser) return [];
+            const myId = String(state.currentUser.id);
+            return state.posts.filter(p => {
+                const isOwn = String(p.user.id) === myId;
+                if (ownOnly && !isOwn) return false;
+                if (!ownOnly && !isOwn && !state.following.has(String(p.user.id))) return false;
+                const d = new Date(p.timestamp);
+                if (ctx.mode === 'year') return d.getFullYear() === ctx.year;
+                return d.getFullYear() === ctx.year && d.getMonth() === ctx.monthIndex;
+            });
+        }
+
+        function renderMonthlyRecap() {
+            const wrap = document.getElementById('monthlyRecapCard');
+            if (!wrap) return;
+            if (!state.currentUser) {
+                wrap.innerHTML = '';
+                return;
+            }
+            const ctx = getMonthlyRecapContext();
+            if (!ctx) {
+                wrap.innerHTML = '';
+                return;
+            }
+            try {
+                if (localStorage.getItem('wicture_monthly_dismissed_' + ctx.key) === '1') {
+                    wrap.innerHTML = '';
+                    return;
+                }
+            } catch (e) {}
+
+            const ownPosts = getPostsForRecapContext(ctx, true);
+            const circlePosts = getPostsForRecapContext(ctx, false);
+            if (ownPosts.length === 0 && circlePosts.length < 2) {
+                wrap.innerHTML = '';
+                return;
+            }
+
+            const targetList = ownPosts.length > 0 ? ownPosts : circlePosts;
+            const totalLikes = targetList.reduce((s, p) => s + (p.likes || 0), 0);
+            const topPost = [...targetList].sort((a, b) => (b.likes || 0) - (a.likes || 0))[0];
+            const safeThumb = topPost ? sanitizeUrl(topPost.image) : '';
+
+            wrap.innerHTML = `
+                <div class="feed-highlight-card monthly">
+                    ${safeThumb ? `<img class="feed-highlight-thumb" src="${escapeHTML(safeThumb)}" alt="${escapeHTML(ctx.label)}" data-post-id="${escapeHTML(topPost.id)}" onclick="openPostModal(this.dataset.postId)">` : ''}
+                    <div class="feed-highlight-body">
+                        <div class="feed-highlight-eyebrow">${escapeHTML(ctx.eyebrow)}</div>
+                        <div class="feed-highlight-title">${escapeHTML(ctx.label)}</div>
+                        <div class="feed-highlight-sub">
+                            ${ownPosts.length > 0
+                                ? `${ownPosts.length} eigene ${ownPosts.length === 1 ? 'Woche' : 'Wochen'} · ${totalLikes} Likes`
+                                : `${circlePosts.length} Momente im Freundeskreis · ${totalLikes} Likes`}
+                        </div>
+                        <div class="feed-highlight-actions">
+                            ${ownPosts.length > 0
+                                ? `<button type="button" class="collage-btn story-btn" onclick="exportMonthlyStoryCard()">📲 Story-Karte (9:16)</button>`
+                                : `<button type="button" class="collage-btn story-btn" data-post-id="${escapeHTML(topPost.id)}" onclick="openPostModal(this.dataset.postId)">Highlight ansehen</button>`}
+                        </div>
+                    </div>
+                    <button type="button" class="btn-icon" style="width: 30px; height: 30px; color: var(--color-text-secondary); align-self: flex-start;" data-key="${escapeHTML(ctx.key)}" onclick="dismissMonthlyRecap(this.dataset.key)" aria-label="Rückblick schließen">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            `;
+        }
+
+        async function exportMonthlyStoryCard(customYear = null, customMonthIndex = null) {
+            if (!state.currentUser) return;
+            let ctx = getMonthlyRecapContext();
+            if (customYear !== null && customMonthIndex !== null) {
+                ctx = {
+                    mode: 'month',
+                    key: `month_${customYear}_${customMonthIndex + 1}`,
+                    year: customYear,
+                    monthIndex: customMonthIndex,
+                    monthName: MONTH_NAMES_DE[customMonthIndex],
+                    label: `Mein ${MONTH_NAMES_DE[customMonthIndex]} ${customYear}`,
+                    eyebrow: `WICTURE  ·  ${MONTH_NAMES_DE[customMonthIndex].toUpperCase()} ${customYear}`
+                };
+            }
+            if (!ctx) {
+                const prev = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1);
+                ctx = {
+                    mode: 'month',
+                    key: `month_${prev.getFullYear()}_${prev.getMonth() + 1}`,
+                    year: prev.getFullYear(),
+                    monthIndex: prev.getMonth(),
+                    monthName: MONTH_NAMES_DE[prev.getMonth()],
+                    label: `Mein ${MONTH_NAMES_DE[prev.getMonth()]} ${prev.getFullYear()}`,
+                    eyebrow: `WICTURE  ·  ${MONTH_NAMES_DE[prev.getMonth()].toUpperCase()} ${prev.getFullYear()}`
+                };
+            }
+
+            const ownPosts = getPostsForRecapContext(ctx, true);
+            if (!ownPosts.length) {
+                showToast('Keine eigenen Fotos in diesem Zeitraum.');
+                return;
+            }
+
+            showToast(`${ctx.mode === 'year' ? 'Jahres' : 'Monats'}-Story wird erstellt...`);
+            try {
+                const pickCount = ownPosts.length >= 9 ? 9 : ownPosts.length >= 6 ? 6 : ownPosts.length >= 4 ? 4 : ownPosts.length;
+                const posts = ownPosts.slice(0, pickCount);
+                const totalLikes = ownPosts.reduce((s, p) => s + (p.likes || 0), 0);
+
+                const W = 1080;
+                const H = 1920;
+                const pad = 72;
+                const innerW = W - pad * 2;
+
+                const canvas = document.createElement('canvas');
+                canvas.width = W;
+                canvas.height = H;
+                const ctx2d = canvas.getContext('2d');
+
+                ctx2d.fillStyle = '#F4F2EC';
+                ctx2d.fillRect(0, 0, W, H);
+
+                const g1 = ctx2d.createRadialGradient(W - 80, 140, 40, W - 80, 140, 560);
+                g1.addColorStop(0, 'rgba(30, 123, 136, 0.12)');
+                g1.addColorStop(1, 'rgba(30, 123, 136, 0)');
+                ctx2d.fillStyle = g1;
+                ctx2d.fillRect(0, 0, W, H);
+
+                const g2 = ctx2d.createRadialGradient(120, H - 200, 40, 120, H - 200, 560);
+                g2.addColorStop(0, 'rgba(217, 119, 6, 0.09)');
+                g2.addColorStop(1, 'rgba(217, 119, 6, 0)');
+                ctx2d.fillStyle = g2;
+                ctx2d.fillRect(0, 0, W, H);
+
+                ctx2d.fillStyle = '#1E7B88';
+                ctx2d.font = '700 25px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx2d.fillText(
+                    ctx.mode === 'year' ? `WICTURE WRAPPED  ·  ${ctx.year}` : `WICTURE  ·  ${ctx.monthName.toUpperCase()} ${ctx.year}`,
+                    pad, 132
+                );
+
+                ctx2d.fillStyle = '#132D33';
+                ctx2d.font = '600 60px Georgia, serif';
+                ctx2d.fillText(ctx.mode === 'year' ? `Mein Jahr ${ctx.year}` : `Mein ${ctx.monthName}`, pad, 208);
+
+                ctx2d.fillStyle = '#606A6F';
+                ctx2d.font = '500 28px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx2d.fillText(`@${state.currentUser.username}  ·  ${ownPosts.length} ${ownPosts.length === 1 ? 'Wochenfoto' : 'Wochenfotos'}  ·  ❤️ ${totalLikes}`, pad, 260);
+
+                const cardX = pad;
+                const cardY = 310;
+                const cardW = innerW;
+                const cardH = 1220;
+                ctx2d.save();
+                drawRoundedRectPath(ctx2d, cardX, cardY, cardW, cardH, 34);
+                ctx2d.fillStyle = '#FFFFFF';
+                ctx2d.fill();
+                ctx2d.lineWidth = 2;
+                ctx2d.strokeStyle = '#E6E3DA';
+                ctx2d.stroke();
+                ctx2d.restore();
+
+                const images = await Promise.all(posts.map(p => loadCrossOriginImage(sanitizeUrl(p.image)).catch(() => null)));
+                const boxX = cardX + 28;
+                const boxY = cardY + 28;
+                const boxW = cardW - 56;
+                const boxH = cardH - 56;
+
+                const rects = [];
+                if (pickCount === 1) {
+                    rects.push({ x: boxX, y: boxY, w: boxW, h: boxH });
+                } else if (pickCount === 2) {
+                    const gap = 24;
+                    const rh = Math.floor((boxH - gap) / 2);
+                    rects.push({ x: boxX, y: boxY, w: boxW, h: rh });
+                    rects.push({ x: boxX, y: boxY + rh + gap, w: boxW, h: rh });
+                } else if (pickCount === 3) {
+                    const gap = 24;
+                    const topH = 600;
+                    const botH = boxH - topH - gap;
+                    const halfW = Math.floor((boxW - gap) / 2);
+                    rects.push({ x: boxX, y: boxY, w: boxW, h: topH });
+                    rects.push({ x: boxX, y: boxY + topH + gap, w: halfW, h: botH });
+                    rects.push({ x: boxX + halfW + gap, y: boxY + topH + gap, w: halfW, h: botH });
+                } else {
+                    const cols = pickCount === 9 ? 3 : 2;
+                    const rows = Math.ceil(pickCount / cols);
+                    const gap = pickCount === 9 ? 20 : 24;
+                    const tw = Math.floor((boxW - gap * (cols - 1)) / cols);
+                    const th = Math.floor((boxH - gap * (rows - 1)) / rows);
+                    for (let i = 0; i < pickCount; i++) {
+                        rects.push({ x: boxX + (i % cols) * (tw + gap), y: boxY + Math.floor(i / cols) * (th + gap), w: tw, h: th });
+                    }
+                }
+
+                rects.forEach((rect, idx) => {
+                    const img = images[idx];
+                    const post = posts[idx];
+                    ctx2d.save();
+                    drawRoundedRectPath(ctx2d, rect.x, rect.y, rect.w, rect.h, 22);
+                    ctx2d.clip();
+                    ctx2d.fillStyle = '#E6E3DA';
+                    ctx2d.fillRect(rect.x, rect.y, rect.w, rect.h);
+                    if (img) {
+                        const scale = Math.max(rect.w / img.naturalWidth, rect.h / img.naturalHeight);
+                        const sw = img.naturalWidth * scale;
+                        const sh = img.naturalHeight * scale;
+                        ctx2d.drawImage(img, rect.x + (rect.w - sw) / 2, rect.y + (rect.h - sh) / 2, sw, sh);
+                    }
+                    const kwLabel = getShortKWLabel(post.timestamp);
+                    ctx2d.font = '700 22px -apple-system, BlinkMacSystemFont, sans-serif';
+                    const pillW = ctx2d.measureText(kwLabel).width + 28;
+                    const pillH = 38;
+                    const px = rect.x + 16;
+                    const py = rect.y + rect.h - pillH - 16;
+                    drawRoundedRectPath(ctx2d, px, py, pillW, pillH, 19);
+                    ctx2d.fillStyle = 'rgba(19, 45, 51, 0.72)';
+                    ctx2d.fill();
+                    ctx2d.fillStyle = '#FFFFFF';
+                    ctx2d.fillText(kwLabel, px + 14, py + 26);
+                    ctx2d.restore();
+                });
+
+                ctx2d.textAlign = 'center';
+                ctx2d.fillStyle = '#606A6F';
+                ctx2d.font = '500 28px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx2d.fillText('Ein Foto pro Woche. Nicht mehr, nicht weniger.', W / 2, 1660);
+
+                const badgeW = 340;
+                const badgeH = 76;
+                drawRoundedRectPath(ctx2d, (W - badgeW) / 2, 1706, badgeW, badgeH, 38);
+                ctx2d.fillStyle = '#1E7B88';
+                ctx2d.fill();
+                ctx2d.fillStyle = '#FFFFFF';
+                ctx2d.font = '700 32px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx2d.fillText('wicture.app', W / 2, 1755);
+                ctx2d.textAlign = 'left';
+
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.93));
+                if (!blob) throw new Error('Export fehlgeschlagen');
+
+                const slug = ctx.mode === 'year' ? `wrapped_${ctx.year}` : `${ctx.monthName.toLowerCase()}_${ctx.year}`;
+                const fileName = `wicture_${slug}_${state.currentUser.username}.jpg`;
+                const file = new File([blob], fileName, { type: 'image/jpeg' });
+                const inviteUrl = getPersonalInviteUrl();
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        title: ctx.label,
+                        text: `${ctx.label} auf Wicture 📸 ${inviteUrl}`
+                    });
+                } else {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = fileName;
+                    a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 5000);
+                    showToast('Rückblick-Story gespeichert! 📲');
+                }
+            } catch (err) {
+                if (err && err.name !== 'AbortError') {
+                    console.error('Monats-Story Fehler:', err);
+                    showToast('Story-Karte konnte nicht erstellt werden.');
+                }
+            }
+        }
+
+        function dismissMemoryCard(dayKey) {
+            try { localStorage.setItem('wicture_memory_dismissed_' + dayKey, '1'); } catch (e) {}
+            const el = document.getElementById('memoryCard');
+            if (el) el.innerHTML = '';
+        }
+
+        function renderMemoryCard() {
+            const wrap = document.getElementById('memoryCard');
+            if (!wrap) return;
+            if (!state.currentUser) {
+                wrap.innerHTML = '';
+                return;
+            }
+            const today = new Date();
+            const dayKey = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+            try {
+                if (localStorage.getItem('wicture_memory_dismissed_' + dayKey) === '1') {
+                    wrap.innerHTML = '';
+                    return;
+                }
+            } catch (e) {}
+
+            const cutoff = Date.now() - 21 * MS_PER_DAY;
+            const myId = String(state.currentUser.id);
+            const candidates = state.posts.filter(p => String(p.user.id) === myId && p.timestamp <= cutoff);
+            if (!candidates.length) {
+                wrap.innerHTML = '';
+                return;
+            }
+
+            // Bevorzuge "Vor 1 Jahr" (±7 Tage), sonst deterministische Tages-Erinnerung
+            const oneYearAgo = Date.now() - 365 * MS_PER_DAY;
+            const yearAgoMatch = candidates.find(p => Math.abs(p.timestamp - oneYearAgo) <= 7 * MS_PER_DAY);
+            let picked = yearAgoMatch;
+            if (!picked) {
+                const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+                picked = candidates[seed % candidates.length];
+            }
+
+            const weeksAgo = Math.max(3, Math.round((Date.now() - picked.timestamp) / (7 * MS_PER_DAY)));
+            const safeThumb = sanitizeUrl(picked.image);
+            const kwStr = getShortKWLabel(picked.timestamp);
+            const capPreview = picked.caption ? picked.caption.slice(0, 68) + (picked.caption.length > 68 ? '…' : '') : 'Tippe, um deinen Moment nochmal anzusehen →';
+
+            wrap.innerHTML = `
+                <div class="feed-highlight-card memory">
+                    ${safeThumb ? `<img class="feed-highlight-thumb" src="${escapeHTML(safeThumb)}" alt="Erinnerung ${escapeHTML(kwStr)}" data-post-id="${escapeHTML(picked.id)}" onclick="openPostModal(this.dataset.postId)">` : ''}
+                    <div class="feed-highlight-body" data-post-id="${escapeHTML(picked.id)}" onclick="openPostModal(this.dataset.postId)" style="cursor: pointer;">
+                        <div class="feed-highlight-eyebrow">🕰️ Zeitkapsel · ${yearAgoMatch ? 'Vor 1 Jahr' : `Vor ${weeksAgo} Wochen`} (${escapeHTML(kwStr)})</div>
+                        <div class="feed-highlight-title">Weißt du noch?</div>
+                        <div class="feed-highlight-sub">${escapeHTML(capPreview)}</div>
+                    </div>
+                    <button type="button" class="btn-icon" style="width: 30px; height: 30px; color: var(--color-text-secondary); align-self: flex-start;" data-day="${escapeHTML(dayKey)}" onclick="dismissMemoryCard(this.dataset.day)" aria-label="Erinnerung schließen">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            `;
+        }
+
+        async function loadSuggestedUsers() {
+            if (!state.currentUser) {
+                state.suggestedUsers = [];
+                return;
+            }
+            try {
+                const myId = String(state.currentUser.id);
+                const followingArr = [...state.following];
+
+                const [recentRes, fofRes] = await Promise.all([
+                    supabaseClient
+                        .from('users')
+                        .select('id, username, display_name, avatar_url, user_color, created_at')
+                        .order('created_at', { ascending: false })
+                        .limit(40),
+                    followingArr.length > 0
+                        ? supabaseClient
+                            .from('follows')
+                            .select('following_id')
+                            .in('follower_id', followingArr)
+                            .limit(200)
+                        : Promise.resolve({ data: [] })
+                ]);
+
+                const mutualCounts = {};
+                (fofRes.data || []).forEach(r => {
+                    const fid = String(r.following_id);
+                    if (fid !== myId && !state.following.has(fid)) {
+                        mutualCounts[fid] = (mutualCounts[fid] || 0) + 1;
+                    }
+                });
+
+                const candidates = (recentRes.data || [])
+                    .filter(u => String(u.id) !== myId && !state.following.has(String(u.id)))
+                    .map(u => ({
+                        ...u,
+                        mutualCount: mutualCounts[String(u.id)] || 0
+                    }))
+                    .sort((a, b) => {
+                        if (b.mutualCount !== a.mutualCount) return b.mutualCount - a.mutualCount;
+                        return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
+                    })
+                    .slice(0, 12);
+
+                state.suggestedUsers = candidates;
+                renderExplorePeople();
+            } catch (e) {
+                console.error('Vorschläge konnten nicht geladen werden:', e);
+            }
+        }
+
+        function renderExplorePeople() {
+            const wrap = document.getElementById('explorePeopleSection');
+            if (!wrap) return;
+            const list = (state.suggestedUsers || []).filter(u => !state.following.has(String(u.id)));
+            if (!state.currentUser || list.length === 0) {
+                wrap.innerHTML = '';
+                return;
+            }
+
+            wrap.innerHTML = `
+                <div class="explore-people-section">
+                    <div class="explore-people-header">
+                        <span>🤝 Neu &amp; Freunde deiner Freunde</span>
+                        <span style="font-weight: 500; font-size: 11px;">${list.length} Vorschläge</span>
+                    </div>
+                    <div class="explore-people-rail">
+                        ${list.map(u => {
+                            const color = sanitizeColor(u.user_color);
+                            const uname = escapeHTML(u.username || '');
+                            const dname = escapeHTML(u.display_name || u.username || '');
+                            const sub = u.mutualCount > 0
+                                ? `${u.mutualCount} ${u.mutualCount === 1 ? 'gemeinsam' : 'gemeinsame'}`
+                                : 'Neu bei Wicture';
+                            return `
+                                <div class="explore-person-card">
+                                    <div class="explore-person-avatar" style="background: ${color}22; color: ${color};"
+                                        data-username="${uname}" onclick="viewUserProfile(this.dataset.username)">
+                                        ${renderAvatarInner(u.avatar_url, u.display_name, u.username)}
+                                    </div>
+                                    <div class="explore-person-name" data-username="${uname}" onclick="viewUserProfile(this.dataset.username)">${dname}</div>
+                                    <div class="explore-person-sub">${escapeHTML(sub)}</div>
+                                    <button type="button" class="explore-follow-btn"
+                                        data-uid="${escapeHTML(String(u.id))}"
+                                        data-username="${uname}"
+                                        onclick="followSuggestedUser(this)">Folgen</button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function followSuggestedUser(btn) {
+            if (!state.currentUser || !btn || btn.disabled) return;
+            const uid = btn.dataset.uid;
+            const username = btn.dataset.username;
+            if (!uid || state.following.has(String(uid))) return;
+
+            btn.disabled = true;
+            btn.textContent = '✓ Folgt';
+            btn.classList.add('following');
+
+            try {
+                const { error } = await supabaseClient
+                    .from('follows')
+                    .insert([{ follower_id: state.currentUser.id, following_id: uid }]);
+                if (error) throw error;
+
+                state.following.add(String(uid));
+                const userObj = (state.suggestedUsers || []).find(u => String(u.id) === String(uid));
+                if (userObj && !state.followingProfiles.some(p => String(p.id) === String(uid))) {
+                    state.followingProfiles.push({
+                        id: String(userObj.id),
+                        username: userObj.username,
+                        displayName: userObj.display_name || userObj.username,
+                        color: sanitizeColor(userObj.user_color),
+                        avatarUrl: userObj.avatar_url || ''
+                    });
+                }
+                sendNotification(uid, 'follow', null);
+                renderWeeklyCheckinRail();
+                renderFeed();
+                showToast(`Du folgst jetzt @${username} ✨`);
+            } catch (err) {
+                console.error('Vorschlag-Follow Fehler:', err);
+                btn.disabled = false;
+                btn.textContent = 'Folgen';
+                btn.classList.remove('following');
+                showToast('Konnte nicht folgen.');
+            }
+        }
+
+        function openLegalModal() {
+            const m = document.getElementById('legalModal');
+            if (m) m.classList.add('open');
+        }
+
+        function closeLegalModal() {
+            const m = document.getElementById('legalModal');
+            if (m) m.classList.remove('open');
+        }
+
+        // --- Zero-Dependency ZIP Builder (Store Method) für Fotoarchiv-Download ---
+        function crc32Bytes(bytes) {
+            let crc = 0xFFFFFFFF;
+            for (let i = 0; i < bytes.length; i++) {
+                crc ^= bytes[i];
+                for (let j = 0; j < 8; j++) {
+                    crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+                }
+            }
+            return (crc ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        function buildZipBlob(entries) {
+            const encoder = new TextEncoder();
+            const localParts = [];
+            const centralParts = [];
+            let offset = 0;
+
+            for (const entry of entries) {
+                const nameBytes = encoder.encode(entry.name);
+                const data = entry.data instanceof Uint8Array ? entry.data : new Uint8Array(entry.data);
+                const crc = crc32Bytes(data);
+                const size = data.length;
+
+                const localHeader = new ArrayBuffer(30 + nameBytes.length);
+                const lv = new DataView(localHeader);
+                lv.setUint32(0, 0x04034b50, true);
+                lv.setUint16(4, 20, true);
+                lv.setUint16(6, 0x0800, true); // UTF-8
+                lv.setUint16(8, 0, true);      // Store
+                lv.setUint16(10, 0, true);
+                lv.setUint16(12, 0, true);
+                lv.setUint32(14, crc, true);
+                lv.setUint32(18, size, true);
+                lv.setUint32(22, size, true);
+                lv.setUint16(26, nameBytes.length, true);
+                lv.setUint16(28, 0, true);
+                new Uint8Array(localHeader, 30).set(nameBytes);
+
+                localParts.push(new Uint8Array(localHeader), data);
+
+                const centralHeader = new ArrayBuffer(46 + nameBytes.length);
+                const cv = new DataView(centralHeader);
+                cv.setUint32(0, 0x02014b50, true);
+                cv.setUint16(4, 20, true);
+                cv.setUint16(6, 20, true);
+                cv.setUint16(8, 0x0800, true);
+                cv.setUint16(10, 0, true);
+                cv.setUint16(12, 0, true);
+                cv.setUint16(14, 0, true);
+                cv.setUint32(16, crc, true);
+                cv.setUint32(20, size, true);
+                cv.setUint32(24, size, true);
+                cv.setUint16(28, nameBytes.length, true);
+                cv.setUint16(30, 0, true);
+                cv.setUint16(32, 0, true);
+                cv.setUint16(34, 0, true);
+                cv.setUint16(36, 0, true);
+                cv.setUint32(38, 0, true);
+                cv.setUint32(42, offset, true);
+                new Uint8Array(centralHeader, 46).set(nameBytes);
+
+                centralParts.push(new Uint8Array(centralHeader));
+                offset += 30 + nameBytes.length + size;
+            }
+
+            const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+            const eocd = new ArrayBuffer(22);
+            const ev = new DataView(eocd);
+            ev.setUint32(0, 0x06054b50, true);
+            ev.setUint16(4, 0, true);
+            ev.setUint16(6, 0, true);
+            ev.setUint16(8, entries.length, true);
+            ev.setUint16(10, entries.length, true);
+            ev.setUint32(12, centralSize, true);
+            ev.setUint32(16, offset, true);
+            ev.setUint16(20, 0, true);
+
+            return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: 'application/zip' });
+        }
+
+        async function downloadMyPhotoArchive() {
+            if (!state.currentUser) return;
+            showToast('Dein Fotoarchiv wird gepackt... 📦');
+
+            try {
+                const { data: myPosts, error } = await supabaseClient
+                    .from('posts')
+                    .select('id, image_url, caption, tag, timestamp')
+                    .eq('user_id', state.currentUser.id)
+                    .order('timestamp', { ascending: false });
+
+                if (error) throw error;
+                if (!myPosts || !myPosts.length) {
+                    showToast('Du hast noch keine Fotos zum Exportieren.');
+                    return;
+                }
+
+                const entries = [];
+                const journalLines = [
+                    `Wicture Fotoarchiv – @${state.currentUser.username}`,
+                    `Exportiert am ${new Date().toLocaleDateString('de-DE')}`,
+                    `Anzahl Fotos: ${myPosts.length}`,
+                    '='.repeat(44),
+                    ''
+                ];
+
+                const usedNames = new Set();
+                for (let i = 0; i < myPosts.length; i++) {
+                    const p = myPosts[i];
+                    const d = new Date(p.timestamp);
+                    const info = getISOWeekInfo(d);
+                    const kwPad = String(info.week).padStart(2, '0');
+                    let fileName = `${info.year}_KW${kwPad}_wicture.jpg`;
+                    let suffix = 2;
+                    while (usedNames.has(fileName)) {
+                        fileName = `${info.year}_KW${kwPad}_${suffix++}_wicture.jpg`;
+                    }
+                    usedNames.add(fileName);
+
+                    const dateStr = d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                    journalLines.push(`${fileName}  |  ${dateStr} (KW ${info.week})`);
+                    if (p.tag) journalLines.push(`  Tag: ${p.tag}`);
+                    if (p.caption) journalLines.push(`  Text: ${p.caption}`);
+                    journalLines.push('');
+
+                    const safeUrl = sanitizeUrl(p.image_url);
+                    if (safeUrl) {
+                        try {
+                            const res = await fetch(safeUrl);
+                            if (res.ok) {
+                                const buf = await res.arrayBuffer();
+                                entries.push({ name: `fotos/${fileName}`, data: new Uint8Array(buf) });
+                            }
+                        } catch (imgErr) {
+                            console.warn('Bild beim Archivieren übersprungen:', fileName, imgErr);
+                        }
+                    }
+                }
+
+                entries.unshift({
+                    name: 'wicture_tagebuch.txt',
+                    data: new TextEncoder().encode(journalLines.join('\n'))
+                });
+
+                const zipBlob = buildZipBlob(entries);
+                const zipName = `wicture_archiv_${state.currentUser.username}_${new Date().getFullYear()}.zip`;
+                const url = URL.createObjectURL(zipBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = zipName;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 10000);
+                showToast(`Archiv mit ${entries.length - 1} Fotos heruntergeladen! 📦`);
+            } catch (err) {
+                console.error('Archiv-Download Fehler:', err);
+                showToast('Archiv konnte nicht erstellt werden.');
+            }
+        }
+
         // --- Feed Filter & Feed Renderer ---
         function setFeedFilter(filter) {
             state.feedFilter = filter;
@@ -4693,7 +5790,14 @@
             const subtitle = document.getElementById('exploreSubtitle');
             if (!state.currentUser) {
                 container.innerHTML = '';
+                const peopleEl = document.getElementById('explorePeopleSection');
+                if (peopleEl) peopleEl.innerHTML = '';
                 return;
+            }
+
+            renderExplorePeople();
+            if (!state.suggestedUsers || state.suggestedUsers.length === 0) {
+                loadSuggestedUsers();
             }
 
             const { week } = getISOWeekInfo(new Date());
@@ -5324,6 +6428,7 @@
         }
 
         function updatePushSwitchUI() {
+            renderPushNudgeCard();
             const sw = document.getElementById('pushToggleSwitch');
             if (!sw) return;
             sw.classList.toggle('on', Boolean(state.pushEnabled));
@@ -5944,6 +7049,15 @@
                             <button type="button" id="pushToggleSwitch" class="toggle-switch ${state.pushEnabled ? 'on' : ''}"
                                 onclick="togglePushNotifications()" role="switch" aria-checked="${state.pushEnabled ? 'true' : 'false'}" aria-label="Push-Benachrichtigungen umschalten"></button>
                         </div>
+                        ${userPosts.length > 0 ? `
+                            <div class="pref-row">
+                                <div style="display: flex; flex-direction: column; gap: 2px; padding-right: 10px;">
+                                    <span>📦 Mein Fotoarchiv</span>
+                                    <span style="font-size: 11px; font-weight: 400; color: var(--color-text-secondary);">Alle ${userPosts.length} eigenen Fotos + Tagebuch als ZIP</span>
+                                </div>
+                                <button type="button" class="collage-btn" onclick="downloadMyPhotoArchive()">ZIP laden</button>
+                            </div>
+                        ` : ''}
                         ${state.isAdmin ? `
                             <div class="pref-row">
                                 <div style="display: flex; flex-direction: column; gap: 2px; padding-right: 10px;">
@@ -5953,6 +7067,9 @@
                                 <button type="button" class="collage-btn story-btn" onclick="openAdminDashboard()">Öffnen</button>
                             </div>
                         ` : ''}
+                        <div class="pref-row" style="justify-content: center; padding-top: 8px;">
+                            <button type="button" class="legal-link-btn" onclick="openLegalModal()">Impressum &amp; Datenschutz</button>
+                        </div>
                     </div>
                 ` : ''}
 
@@ -6352,6 +7469,48 @@
             }
         }
 
+        function getUploadPreviewImgStyle() {
+            const filterCss = (ANALOG_FILTERS[state.uploadFilter] && ANALOG_FILTERS[state.uploadFilter].css) || 'none';
+            let ratioStyle = '';
+            if (state.uploadCrop === '1:1') ratioStyle = 'aspect-ratio: 1 / 1; object-fit: cover;';
+            else if (state.uploadCrop === '4:5') ratioStyle = 'aspect-ratio: 4 / 5; object-fit: cover;';
+            return `filter: ${filterCss}; ${ratioStyle}`;
+        }
+
+        function updateUploadPreviewAppearance() {
+            const img = document.getElementById('previewImage');
+            if (img) {
+                const filterCss = (ANALOG_FILTERS[state.uploadFilter] && ANALOG_FILTERS[state.uploadFilter].css) || 'none';
+                img.style.filter = filterCss;
+                if (state.uploadCrop === '1:1') {
+                    img.style.aspectRatio = '1 / 1';
+                    img.style.objectFit = 'cover';
+                } else if (state.uploadCrop === '4:5') {
+                    img.style.aspectRatio = '4 / 5';
+                    img.style.objectFit = 'cover';
+                } else {
+                    img.style.aspectRatio = '';
+                    img.style.objectFit = '';
+                }
+            }
+            document.querySelectorAll('#uploadCropPills .upload-edit-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.crop === state.uploadCrop);
+            });
+            document.querySelectorAll('#uploadFilterPills .upload-edit-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === state.uploadFilter);
+            });
+        }
+
+        function setUploadCrop(cropMode) {
+            state.uploadCrop = ['original', '4:5', '1:1'].includes(cropMode) ? cropMode : 'original';
+            updateUploadPreviewAppearance();
+        }
+
+        function setUploadFilter(filterMode) {
+            state.uploadFilter = ANALOG_FILTERS[filterMode] ? filterMode : 'none';
+            updateUploadPreviewAppearance();
+        }
+
         function handleFileSelect(e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -6365,6 +7524,8 @@
             selectedFile = file;
             selectedIsCamera = (e.target.id === 'cameraInput');
             selectedPreviewUrl = URL.createObjectURL(file);
+            state.uploadCrop = 'original';
+            state.uploadFilter = 'none';
 
             const dropzoneContainer = document.getElementById('dropzoneContainer');
             const preview = document.getElementById('uploadPreview');
@@ -6373,6 +7534,7 @@
             if (dropzoneContainer) dropzoneContainer.style.display = 'none';
             if (previewImg) previewImg.src = selectedPreviewUrl;
             if (preview) preview.classList.add('active');
+            updateUploadPreviewAppearance();
             e.target.value = '';
         }
 
@@ -6383,17 +7545,62 @@
             revokeSelectedPreview();
             selectedFile = null;
             selectedIsCamera = false;
+            state.uploadCrop = 'original';
+            state.uploadFilter = 'none';
             renderUpload();
         }
 
-        function compressImage(file, maxWidth, maxHeight, quality) {
+        function applyPixelAnalogFilter(ctx, width, height, filterMode) {
+            if (!filterMode || filterMode === 'none') return;
+            const imgData = ctx.getImageData(0, 0, width, height);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+                let r = d[i], g = d[i + 1], b = d[i + 2];
+                if (filterMode === 'bw') {
+                    let gray = 0.299 * r + 0.587 * g + 0.114 * b;
+                    gray = (gray - 128) * 1.12 + 132;
+                    r = g = b = gray;
+                } else if (filterMode === 'warm') {
+                    r = (r * 1.07 + 6 - 128) * 1.04 + 128;
+                    g = (g * 1.02 + 2 - 128) * 1.04 + 128;
+                    b = (b * 0.92 - 2 - 128) * 1.04 + 128;
+                } else if (filterMode === 'matte') {
+                    r = (r - 128) * 0.90 + 136;
+                    g = (g - 128) * 0.90 + 134;
+                    b = (b - 128) * 0.88 + 130;
+                }
+                d[i] = Math.max(0, Math.min(255, r));
+                d[i + 1] = Math.max(0, Math.min(255, g));
+                d[i + 2] = Math.max(0, Math.min(255, b));
+            }
+            ctx.putImageData(imgData, 0, 0);
+        }
+
+        function compressImage(file, maxWidth, maxHeight, quality, cropMode = 'original', filterMode = 'none') {
             return new Promise((resolve, reject) => {
                 const objectUrl = URL.createObjectURL(file);
                 const img = new Image();
                 img.onload = () => {
                     URL.revokeObjectURL(objectUrl);
-                    let width = img.naturalWidth || img.width;
-                    let height = img.naturalHeight || img.height;
+                    const natW = img.naturalWidth || img.width;
+                    const natH = img.naturalHeight || img.height;
+
+                    // Optional center crop (1:1 or 4:5)
+                    let sx = 0, sy = 0, sw = natW, sh = natH;
+                    if (cropMode === '1:1' || cropMode === '4:5') {
+                        const targetRatio = cropMode === '1:1' ? 1 : 0.8;
+                        const curRatio = natW / natH;
+                        if (curRatio > targetRatio) {
+                            sw = Math.round(natH * targetRatio);
+                            sx = Math.round((natW - sw) / 2);
+                        } else if (curRatio < targetRatio) {
+                            sh = Math.round(natW / targetRatio);
+                            sy = Math.round((natH - sh) / 2);
+                        }
+                    }
+
+                    let width = sw;
+                    let height = sh;
 
                     if (width > height) {
                         if (width > maxWidth) {
@@ -6409,7 +7616,18 @@
                     canvas.width = width;
                     canvas.height = height;
                     const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const filterCss = (ANALOG_FILTERS[filterMode] && ANALOG_FILTERS[filterMode].css) || 'none';
+                    const canNativeFilter = filterMode !== 'none' && typeof ctx.filter === 'string';
+                    if (canNativeFilter) {
+                        ctx.filter = filterCss;
+                    }
+                    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
+                    if (canNativeFilter) {
+                        ctx.filter = 'none';
+                    } else if (filterMode !== 'none') {
+                        try { applyPixelAnalogFilter(ctx, width, height, filterMode); } catch (e) {}
+                    }
 
                     canvas.toBlob((blob) => {
                         if (!blob) {
@@ -6455,7 +7673,14 @@
             let uploadedFilePath = null;
 
             try {
-                const compressedFile = await compressImage(selectedFile, IMG_MAX_PX, IMG_MAX_PX, IMG_QUALITY);
+                const compressedFile = await compressImage(
+                    selectedFile,
+                    IMG_MAX_PX,
+                    IMG_MAX_PX,
+                    IMG_QUALITY,
+                    state.uploadCrop,
+                    state.uploadFilter
+                );
 
                 postBtn.textContent = 'Wird hochgeladen...';
                 const fileName = `${state.currentUser.username}_${Date.now()}.jpg`;
@@ -6511,6 +7736,8 @@
                 revokeSelectedPreview();
                 selectedFile = null;
                 selectedIsCamera = false;
+                state.uploadCrop = 'original';
+                state.uploadFilter = 'none';
                 showToast('Wochenfoto gepostet! 🎉');
                 switchView('feed');
             } catch (error) {
@@ -6554,7 +7781,7 @@
 
             if (!state.currentUser) return;
 
-            if (viewName === 'feed') { renderWeeklyBanner(); renderWeeklyRecap(); renderWeeklyCheckinRail(); renderFeed(); }
+            if (viewName === 'feed') { renderWeeklyBanner(); renderPushNudgeCard(); renderMonthlyRecap(); renderWeeklyRecap(); renderMemoryCard(); renderWeeklyCheckinRail(); renderFeed(); }
             if (viewName === 'explore') renderExplore();
             if (viewName === 'upload') renderUpload();
             if (viewName === 'profile') renderProfile();
@@ -6676,9 +7903,13 @@
 
                 renderHeaderWeekPill();
                 renderWeeklyBanner();
+                renderPushNudgeCard();
+                renderMonthlyRecap();
                 renderWeeklyRecap();
+                renderMemoryCard();
                 renderWeeklyCheckinRail();
                 renderFeed();
+                loadSuggestedUsers();
                 if (state.currentView === 'explore') renderExplore();
             } catch (error) {
                 console.error('Fehler beim Laden der Posts:', error);
@@ -6697,8 +7928,32 @@
                     .order('created_at', { ascending: true });
 
                 if (error) throw error;
-                renderComments(data || []);
-                return data || [];
+                const comments = data || [];
+                state.currentCommentsList = comments;
+
+                const likesMap = {};
+                if (comments.length > 0 && state.currentUser) {
+                    try {
+                        const cIds = comments.map(c => c.id);
+                        const { data: clData, error: clErr } = await supabaseClient
+                            .from('comment_likes')
+                            .select('comment_id, user_id')
+                            .in('comment_id', cIds);
+                        if (!clErr && clData) {
+                            const myUid = String(state.currentUser.id);
+                            for (const row of clData) {
+                                const cid = String(row.comment_id);
+                                if (!likesMap[cid]) likesMap[cid] = { count: 0, liked: false };
+                                likesMap[cid].count++;
+                                if (String(row.user_id) === myUid) likesMap[cid].liked = true;
+                            }
+                        }
+                    } catch (e) {}
+                }
+                state.commentLikesMap = likesMap;
+
+                renderComments(comments);
+                return comments;
             } catch (error) {
                 console.error('Fehler beim Laden der Kommentare:', error);
                 list.innerHTML = '<div style="text-align: center; color: var(--color-error); padding: 40px 20px;">Fehler beim Laden.</div>';
@@ -6833,7 +8088,9 @@
 
             list.innerHTML = comments.map(c => {
                 const color = sanitizeColor(c.user_color);
+                const cidStr = String(c.id);
                 const isOwn = state.currentUser && String(c.user_id) === String(state.currentUser.id);
+                const likeInfo = state.commentLikesMap[cidStr] || { count: 0, liked: false };
                 return `
                     <div class="comment-item">
                         <div class="comment-avatar" data-username="${escapeHTML(c.username)}" onclick="viewUserByUsername(this.dataset.username)" style="background: ${color}22; color: ${color};">
@@ -6842,10 +8099,16 @@
                         <div class="comment-content">
                             <strong data-username="${escapeHTML(c.username)}" onclick="viewUserByUsername(this.dataset.username)">${escapeHTML(c.username)}</strong>
                             ${highlightMentions(c.content)}
-                            <div class="comment-meta">${timeAgo(new Date(c.created_at).getTime())}</div>
+                            <div class="comment-meta-row">
+                                <span class="comment-meta" style="margin-top: 0;">${timeAgo(new Date(c.created_at).getTime())}</span>
+                                <button type="button" class="comment-like-btn ${likeInfo.liked ? 'liked' : ''}"
+                                    data-comment-id="${escapeHTML(cidStr)}" onclick="toggleCommentLike(this.dataset.commentId)" aria-label="Kommentar liken">
+                                    ${likeInfo.liked ? '❤️' : '🤍'}${likeInfo.count > 0 ? ` <span>${likeInfo.count}</span>` : ''}
+                                </button>
+                            </div>
                         </div>
                         ${isOwn ? `
-                            <button type="button" data-comment-id="${escapeHTML(String(c.id))}" onclick="deleteComment(this.dataset.commentId)" class="btn-icon" style="position: absolute; right: 0; top: 0; width: 28px; height: 28px; color: var(--color-text-secondary);" title="Kommentar löschen" aria-label="Kommentar löschen">
+                            <button type="button" data-comment-id="${escapeHTML(cidStr)}" onclick="deleteComment(this.dataset.commentId)" class="btn-icon" style="position: absolute; right: 0; top: 0; width: 28px; height: 28px; color: var(--color-text-secondary);" title="Kommentar löschen" aria-label="Kommentar löschen">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
                                     <polyline points="3 6 5 6 21 6"/>
                                     <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
@@ -6857,6 +8120,36 @@
             }).join('');
 
             list.scrollTop = list.scrollHeight;
+        }
+
+        async function toggleCommentLike(commentId) {
+            if (!state.currentUser || !commentId) return;
+            const cidStr = String(commentId);
+            const prev = state.commentLikesMap[cidStr] || { count: 0, liked: false };
+            const nextLiked = !prev.liked;
+            const nextCount = Math.max(0, prev.count + (nextLiked ? 1 : -1));
+            state.commentLikesMap[cidStr] = { count: nextCount, liked: nextLiked };
+            renderComments(state.currentCommentsList || []);
+
+            try {
+                if (nextLiked) {
+                    const { error } = await supabaseClient
+                        .from('comment_likes')
+                        .insert([{ comment_id: commentId, user_id: state.currentUser.id }]);
+                    if (error) throw error;
+                } else {
+                    const { error } = await supabaseClient
+                        .from('comment_likes')
+                        .delete()
+                        .match({ comment_id: commentId, user_id: state.currentUser.id });
+                    if (error) throw error;
+                }
+            } catch (err) {
+                console.error('Kommentar-Like Fehler:', err);
+                state.commentLikesMap[cidStr] = prev;
+                renderComments(state.currentCommentsList || []);
+                showToast('Kommentar-Likes noch nicht in Supabase aktiviert.');
+            }
         }
 
         function syncPostCommentsInState(postId, comments) {
@@ -7562,6 +8855,11 @@
             state.profileTab = 'grid';
             state.lastProfileContext = null;
             state.chatReplyPost = null;
+            state.suggestedUsers = [];
+            state.commentLikesMap = {};
+            state.currentCommentsList = [];
+            state.uploadCrop = 'original';
+            state.uploadFilter = 'none';
             state.weeklyReminderOptIn = true;
             state.pushEnabled = false;
             state.pushBusy = false;
@@ -7580,7 +8878,7 @@
             updateUploadNavIndicator();
 
             // Alle offenen Modals & Badges zurücksetzen
-            ['notificationsModal', 'searchModal', 'usersModal', 'postModal', 'commentsModal', 'chatModal', 'editProfileModal', 'editCaptionModal', 'nudgeModal', 'lightboxModal', 'adminModal']
+            ['notificationsModal', 'searchModal', 'usersModal', 'postModal', 'commentsModal', 'chatModal', 'editProfileModal', 'editCaptionModal', 'nudgeModal', 'lightboxModal', 'adminModal', 'legalModal']
                 .forEach(id => {
                     const el = document.getElementById(id);
                     if (el) el.classList.remove('open');
@@ -7588,10 +8886,14 @@
             updateMessageBadge(0);
             document.getElementById('notificationDot').style.display = 'none';
             document.getElementById('weeklyBanner').innerHTML = '';
+            document.getElementById('pushNudgeCard').innerHTML = '';
+            document.getElementById('monthlyRecapCard').innerHTML = '';
             document.getElementById('weeklyRecapCard').innerHTML = '';
+            document.getElementById('memoryCard').innerHTML = '';
             document.getElementById('weeklyCheckinRail').innerHTML = '';
             document.getElementById('feedFilterBar').innerHTML = '';
             document.getElementById('feedContainer').innerHTML = '';
+            document.getElementById('explorePeopleSection').innerHTML = '';
             document.getElementById('exploreGrid').innerHTML = '';
             document.getElementById('profileContent').innerHTML = '';
             document.getElementById('conversationsList').innerHTML = '';
@@ -8179,6 +9481,17 @@
             }
         }
 
+        function renderChatMetaHtml(timeStr, isSent, isRead, msgId) {
+            if (!isSent) return escapeHTML(timeStr);
+            const idEsc = msgId ? escapeHTML(String(msgId)) : '';
+            const tickClass = isRead ? 'msg-read-tick read' : 'msg-read-tick';
+            const tickChar = isRead ? '✓✓' : '✓';
+            const delBtn = idEsc
+                ? `<button type="button" class="msg-del-btn" data-msg-id="${idEsc}" onclick="deleteChatMessage(this.dataset.msgId)" title="Nachricht löschen" aria-label="Nachricht löschen">×</button>`
+                : '';
+            return `<span class="msg-meta-row"><span>${escapeHTML(timeStr)}</span><span class="${tickClass}" data-tick-for="${idEsc}" title="${isRead ? 'Gelesen' : 'Gesendet'}">${tickChar}</span>${delBtn}</span>`;
+        }
+
         function renderChatMessages(messages) {
             const container = document.getElementById('chatMessages');
             if (!messages.length) {
@@ -8195,12 +9508,34 @@
                 const divider = msgDate !== lastDate ? `<div class="msg-date-divider">${msgDate}</div>` : '';
                 lastDate = msgDate;
                 const timeStr = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+                const idEsc = escapeHTML(String(msg.id));
                 return `${divider}
-                    <div class="msg-bubble ${isSent ? 'sent' : 'received'}">${formatChatBubbleHtml(msg.content)}</div>
-                    <span class="msg-time ${isSent ? 'sent' : 'received'}">${timeStr}</span>`;
+                    <div class="msg-bubble ${isSent ? 'sent' : 'received'}" data-msg-bubble="${idEsc}">${formatChatBubbleHtml(msg.content)}</div>
+                    <span class="msg-time ${isSent ? 'sent' : 'received'}" data-msg-time="${idEsc}">${renderChatMetaHtml(timeStr, isSent, Boolean(msg.is_read), msg.id)}</span>`;
             }).join('');
 
             container.scrollTop = container.scrollHeight;
+        }
+
+        async function deleteChatMessage(msgId) {
+            if (!msgId || !state.currentUser) return;
+            if (!confirm('Diese Nachricht wirklich löschen?')) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from('messages')
+                    .delete()
+                    .eq('id', msgId)
+                    .eq('sender_id', state.currentUser.id);
+                if (error) throw error;
+
+                document.querySelectorAll(`[data-msg-bubble="${CSS.escape(String(msgId))}"], [data-msg-time="${CSS.escape(String(msgId))}"]`)
+                    .forEach(el => el.remove());
+                showToast('Nachricht gelöscht 🗑️');
+            } catch (err) {
+                console.error('Nachricht löschen Fehler:', err);
+                showToast('Löschen noch nicht in Supabase aktiviert.');
+            }
         }
 
         async function sendMessage() {
@@ -8263,25 +9598,32 @@
                 container.appendChild(optimisticDivider);
             }
 
+            const timeStr = now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
             const bubbleEl = document.createElement('div');
             bubbleEl.className = 'msg-bubble sent';
             bubbleEl.innerHTML = formatChatBubbleHtml(msgContent);
             const timeEl = document.createElement('span');
             timeEl.className = 'msg-time sent';
-            timeEl.textContent = now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+            timeEl.innerHTML = renderChatMetaHtml(timeStr, true, false, '');
 
             container.appendChild(bubbleEl);
             container.appendChild(timeEl);
             container.scrollTop = container.scrollHeight;
 
             try {
-                const { error } = await supabaseClient.from('messages').insert([{
+                const { data: insertedMsg, error } = await supabaseClient.from('messages').insert([{
                     conversation_id: state.currentConversationId,
                     sender_id: state.currentUser.id,
                     content: msgContent,
                     is_read: false
-                }]);
+                }]).select('id').single();
                 if (error) throw error;
+
+                if (insertedMsg && insertedMsg.id) {
+                    bubbleEl.setAttribute('data-msg-bubble', String(insertedMsg.id));
+                    timeEl.setAttribute('data-msg-time', String(insertedMsg.id));
+                    timeEl.innerHTML = renderChatMetaHtml(timeStr, true, false, insertedMsg.id);
+                }
 
                 const cleanPreview = rawInput.replace(/\s+/g, ' ');
                 const previewBase = replyPost ? `📸 ${cleanPreview}` : cleanPreview;
@@ -8373,14 +9715,43 @@
 
                     const d = new Date(msg.created_at);
                     const timeStr = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+                    const idEsc = escapeHTML(String(msg.id));
                     container.insertAdjacentHTML(
                         'beforeend',
-                        `<div class="msg-bubble received">${formatChatBubbleHtml(msg.content)}</div>
-                         <span class="msg-time received">${timeStr}</span>`
+                        `<div class="msg-bubble received" data-msg-bubble="${idEsc}">${formatChatBubbleHtml(msg.content)}</div>
+                         <span class="msg-time received" data-msg-time="${idEsc}">${escapeHTML(timeStr)}</span>`
                     );
                     container.scrollTop = container.scrollHeight;
                     await supabaseClient.from('messages').update({ is_read: true }).eq('id', msg.id);
                     await refreshUnreadMessageBadge();
+                })
+                .on('postgres_changes', {
+                    event: 'UPDATE',
+                    schema: 'public',
+                    table: 'messages',
+                    filter: `conversation_id=eq.${convId}`
+                }, (payload) => {
+                    const msg = payload.new;
+                    if (msg && msg.is_read) {
+                        const tick = document.querySelector(`[data-tick-for="${CSS.escape(String(msg.id))}"]`);
+                        if (tick) {
+                            tick.textContent = '✓✓';
+                            tick.classList.add('read');
+                            tick.title = 'Gelesen';
+                        }
+                    }
+                })
+                .on('postgres_changes', {
+                    event: 'DELETE',
+                    schema: 'public',
+                    table: 'messages',
+                    filter: `conversation_id=eq.${convId}`
+                }, (payload) => {
+                    const oldMsg = payload.old;
+                    if (oldMsg && oldMsg.id) {
+                        document.querySelectorAll(`[data-msg-bubble="${CSS.escape(String(oldMsg.id))}"], [data-msg-time="${CSS.escape(String(oldMsg.id))}"]`)
+                            .forEach(el => el.remove());
+                    }
                 })
                 .subscribe();
         }

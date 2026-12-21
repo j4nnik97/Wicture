@@ -2590,6 +2590,369 @@
 
         #legalModal { z-index: 1030; }
 
+        /* Wicture 2.5: Interactive Crop, People Tagging, Year Switcher, Wrapped & Chat Photo */
+        .crop-canvas-wrap {
+            position: relative;
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--color-surface-subtle);
+            border: 1px solid var(--color-card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            touch-action: none;
+            user-select: none;
+            cursor: grab;
+        }
+
+        .crop-canvas-wrap.dragging { cursor: grabbing; }
+
+        .crop-canvas-wrap canvas {
+            display: block;
+            max-width: 100%;
+            max-height: 400px;
+            width: auto;
+            height: auto;
+        }
+
+        .crop-drag-hint {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(19, 45, 51, 0.72);
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .crop-zoom-slider {
+            flex: 1;
+            accent-color: var(--color-primary);
+            cursor: pointer;
+            height: 4px;
+        }
+
+        /* People Tagging & Caption Mentions */
+        .people-tag-box {
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .people-tag-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 7px;
+        }
+
+        .people-tag-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(var(--color-teal-500-rgb), 0.12);
+            color: var(--color-primary);
+            border: 1px solid rgba(var(--color-teal-500-rgb), 0.25);
+            border-radius: var(--radius-full);
+            padding: 4px 10px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .people-tag-chip button {
+            border: none;
+            background: none;
+            color: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .tag-search-dropdown {
+            display: none;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(100% + 4px);
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            z-index: 40;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .tag-search-dropdown.open { display: block; }
+
+        .post-tagged-people {
+            padding: 0 14px 6px;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .post-tagged-link {
+            color: var(--color-primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .post-tagged-link:hover { text-decoration: underline; }
+
+        /* Reaction Detail Pill */
+        .reaction-who-btn {
+            border: none;
+            background: none;
+            color: var(--color-text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            padding: 4px 6px;
+            margin-left: auto;
+        }
+
+        .reaction-who-btn:hover { color: var(--color-primary); }
+
+        /* Year Switcher inside 52-Week Mosaic */
+        .year-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .year-switch-btn {
+            border: 1px solid var(--color-card-border);
+            background: var(--color-surface-subtle);
+            color: var(--color-text);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 11px;
+            padding: 0;
+        }
+
+        .year-switch-btn:disabled { opacity: 0.3; cursor: default; }
+
+        /* Interactive Wrapped 4-Slide Overlay */
+        .wrapped-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1040;
+            background: linear-gradient(160deg, #132d33 0%, #194d57 52%, #1d2d30 100%);
+            color: #ffffff;
+            flex-direction: column;
+            padding: max(16px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+        }
+
+        .wrapped-modal.open { display: flex; }
+
+        .wrapped-progress-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            max-width: 460px;
+            width: 100%;
+            margin: 0 auto 14px;
+        }
+
+        .wrapped-progress-seg {
+            height: 3.5px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.25);
+            overflow: hidden;
+        }
+
+        .wrapped-progress-seg.done,
+        .wrapped-progress-seg.active {
+            background: #ffffff;
+        }
+
+        .wrapped-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 460px;
+            width: 100%;
+            margin: 0 auto 12px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .wrapped-stage {
+            flex: 1;
+            max-width: 460px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow-y: auto;
+            padding: 8px 4px;
+        }
+
+        .wrapped-kicker {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #7ee8f2;
+            margin-bottom: 10px;
+        }
+
+        .wrapped-title {
+            font-family: var(--font-family-display);
+            font-size: 32px;
+            line-height: 1.15;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .wrapped-sub {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.5;
+            max-width: 340px;
+        }
+
+        .wrapped-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-top: 22px;
+        }
+
+        .wrapped-stat-box {
+            background: rgba(255, 255, 255, 0.11);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 16px 12px;
+            backdrop-filter: blur(8px);
+        }
+
+        .wrapped-stat-num {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .wrapped-stat-lbl {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.78);
+            margin-top: 4px;
+        }
+
+        .wrapped-hero-img {
+            width: 100%;
+            max-width: 310px;
+            max-height: 330px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+            margin: 14px 0 12px;
+        }
+
+        .wrapped-mosaic-grid {
+            display: grid;
+            grid-template-columns: repeat(13, 1fr);
+            gap: 5px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 16px;
+            padding: 14px;
+            margin: 18px 0 14px;
+        }
+
+        .wrapped-mosaic-cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .wrapped-mosaic-cell.on { background: #5eead4; }
+
+        .wrapped-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            max-width: 460px;
+            width: 100%;
+            margin: 14px auto 0;
+        }
+
+        .wrapped-nav-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .wrapped-nav-btn.primary {
+            background: #ffffff;
+            color: #132d33;
+            border-color: #ffffff;
+        }
+
+        .wrapped-nav-btn:disabled { opacity: 0.35; cursor: default; }
+
+        /* Chat Photo Button & Image Bubble */
+        .chat-photo-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--color-card-border);
+            background: var(--color-surface-subtle);
+            color: var(--color-text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .chat-photo-btn:hover { color: var(--color-primary); border-color: var(--color-primary); }
+
+        .chat-msg-photo {
+            display: block;
+            max-width: 220px;
+            max-height: 260px;
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
         /* Messages */
         .messages-list {
             padding: 0;
@@ -3489,18 +3852,31 @@
 
     <!-- Edit Caption Modal -->
     <div id="editCaptionModal" class="dialog-backdrop" onclick="if (event.target === this) closeEditCaptionModal()">
-        <div class="dialog-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h2 style="font-size: 18px; font-weight: 600;">Text bearbeiten</h2>
+        <div class="dialog-card auth-dialog-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h2 style="font-size: 18px; font-weight: 600;">Beitrag bearbeiten</h2>
                 <button type="button" class="btn-icon" onclick="closeEditCaptionModal()" aria-label="Schließen">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
                     </svg>
                 </button>
             </div>
-            <textarea id="editCaptionInput" rows="4" maxlength="300" placeholder="Bildunterschrift..." class="form-input" style="resize: none; margin-bottom: 6px;"></textarea>
-            <div class="char-counter" style="margin-bottom: 16px;">
+            <div style="position: relative;">
+                <textarea id="editCaptionInput" rows="3" maxlength="300" placeholder="Bildunterschrift (mit @name zum Erwähnen)..." class="form-input" style="resize: none; margin-bottom: 4px;" oninput="handleCaptionMentionInput(this, 'editCaptionMentionDropdown')"></textarea>
+                <div class="tag-search-dropdown" id="editCaptionMentionDropdown"></div>
+            </div>
+            <div class="char-counter" style="margin-bottom: 12px;">
                 <span id="editCaptionCounter">0</span>/300
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label for="editTagInput" class="form-label">📍 Ort oder Stimmung</label>
+                <input type="text" id="editTagInput" class="form-input" maxlength="35" placeholder="z. B. ☕ Entspannt oder Gardasee">
+            </div>
+            <div class="people-tag-box" style="margin-top: 0; margin-bottom: 16px;">
+                <label for="editPeopleTagInput" class="form-label">👥 Personen markieren</label>
+                <input type="text" id="editPeopleTagInput" class="form-input" maxlength="30" placeholder="Freund suchen (@name)..." oninput="searchPeopleForTag(this.value, 'edit')">
+                <div class="tag-search-dropdown" id="editPeopleTagDropdown"></div>
+                <div class="people-tag-chips" id="editPeopleTagChips"></div>
             </div>
             <div style="display: flex; gap: 8px;">
                 <button type="button" onclick="closeEditCaptionModal()" class="btn btn-secondary" style="flex: 1;">Abbrechen</button>
@@ -3530,6 +3906,14 @@
         <div class="chat-messages" id="chatMessages"></div>
         <div class="chat-reply-context" id="chatReplyContext"></div>
         <div class="chat-input-area">
+            <button type="button" class="chat-photo-btn" id="chatPhotoBtn" onclick="document.getElementById('chatPhotoInput').click()" aria-label="Foto im Chat senden" title="Foto senden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                </svg>
+            </button>
+            <input type="file" id="chatPhotoInput" accept="image/*" hidden>
             <textarea class="chat-input" id="chatInput" placeholder="Nachricht schreiben..." rows="1"
                 maxlength="1000" aria-label="Nachricht" onkeydown="handleChatKeydown(event)"
                 oninput="autoResizeTextarea(this, 120)"></textarea>
@@ -3539,6 +3923,21 @@
                 </svg>
             </button>
         </div>
+    </div>
+
+    <!-- Interactive Year Wrapped 4-Slide Modal -->
+    <div class="wrapped-modal" id="wrappedModal" role="dialog" aria-modal="true" aria-label="Wicture Jahresrückblick">
+        <div class="wrapped-progress-row" id="wrappedProgressRow"></div>
+        <div class="wrapped-topbar">
+            <span id="wrappedTopLabel">WICTURE WRAPPED</span>
+            <button type="button" class="btn-icon" onclick="closeWrappedModal()" aria-label="Schließen" style="color: #ffffff; width: 32px; height: 32px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="20" height="20">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="wrapped-stage" id="wrappedStage"></div>
+        <div class="wrapped-nav" id="wrappedNav"></div>
     </div>
 
     <!-- Fullscreen Photo Lightbox -->
@@ -3770,14 +4169,24 @@
             followingProfiles: [],
             suggestedUsers: [],
             reactionsByPost: {},
+            reactionDetailsByPost: {},
             commentLikesMap: {},
             currentCommentsList: [],
             feedFilter: 'all',
             profileTab: 'grid',
+            mosaicYear: new Date().getFullYear(),
             lastProfileContext: null,
             chatReplyPost: null,
             uploadCrop: 'original',
             uploadFilter: 'none',
+            uploadZoom: 1,
+            uploadPanX: 0,
+            uploadPanY: 0,
+            uploadRotate: 0,
+            uploadTaggedUsers: [],
+            editTaggedUsers: [],
+            wrappedYear: new Date().getFullYear(),
+            wrappedSlide: 0,
             weeklyReminderOptIn: true,
             pushEnabled: false,
             pushBusy: false,
@@ -4081,6 +4490,7 @@
                 image: post.image_url || '',
                 caption: post.caption || '',
                 tag: post.tag || '',
+                taggedUsers: Array.isArray(post.tagged_users) ? post.tagged_users : [],
                 likes: post.likes || 0,
                 liked: likedIdsSet ? likedIdsSet.has(String(post.id)) : false,
                 timestamp: ts,
@@ -4157,26 +4567,34 @@
         }
 
         // --- Fullscreen Photo Lightbox ---
-        function openLightbox(postId) {
-            const post = getPostById(postId);
-            if (!post) return;
+        function openLightboxImageUrl(url, metaText = '', captionText = '') {
+            const safeUrl = sanitizeUrl(url);
+            if (!safeUrl) return;
             const modal = document.getElementById('lightboxModal');
             const img = document.getElementById('lightboxImg');
             const meta = document.getElementById('lightboxMeta');
             const text = document.getElementById('lightboxText');
             if (!modal || !img) return;
 
-            img.src = sanitizeUrl(post.image);
-            img.alt = `Foto von ${post.user.displayName}`;
-            if (meta) {
-                const tagPart = post.tag ? ` · ${post.tag}` : '';
-                meta.textContent = `@${post.user.username} · ${getShortKWLabel(post.timestamp)}${tagPart}`;
-            }
-            if (text) text.textContent = post.caption || '';
+            img.src = safeUrl;
+            img.alt = metaText || 'Foto';
+            if (meta) meta.textContent = metaText || '';
+            if (text) text.textContent = captionText || '';
 
             const wasOpen = modal.classList.contains('open');
             modal.classList.add('open');
             if (!wasOpen) history.pushState({ modal: 'lightbox' }, '', '');
+        }
+
+        function openLightbox(postId) {
+            const post = getPostById(postId);
+            if (!post) return;
+            const tagPart = post.tag ? ` · ${post.tag}` : '';
+            openLightboxImageUrl(
+                post.image,
+                `@${post.user.username} · ${getShortKWLabel(post.timestamp)}${tagPart}`,
+                post.caption || ''
+            );
         }
 
         function closeLightbox() {
@@ -4185,8 +4603,9 @@
         }
 
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && document.getElementById('lightboxModal').classList.contains('open')) {
-                closeLightbox();
+            if (e.key === 'Escape') {
+                if (document.getElementById('wrappedModal').classList.contains('open')) closeWrappedModal();
+                else if (document.getElementById('lightboxModal').classList.contains('open')) closeLightbox();
             }
         });
 
@@ -4234,21 +4653,85 @@
 
         function renderReactionBarHtml(postId) {
             const postIdEsc = escapeHTML(String(postId));
+            let totalCount = 0;
+            const pillsHtml = REACTION_EMOJIS.map(emoji => {
+                const r = getPostReactionState(postId, emoji);
+                totalCount += r.count || 0;
+                return `
+                    <button type="button" class="reaction-pill ${r.reacted ? 'active' : ''}"
+                        data-post-id="${postIdEsc}" data-emoji="${emoji}"
+                        onclick="toggleReaction(this.dataset.postId, this.dataset.emoji)"
+                        aria-label="Reaktion ${emoji}">
+                        <span>${emoji}</span>${r.count > 0 ? `<span>${r.count}</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+
             return `
                 <div class="reaction-bar" data-reaction-post="${postIdEsc}">
-                    ${REACTION_EMOJIS.map(emoji => {
-                        const r = getPostReactionState(postId, emoji);
-                        return `
-                            <button type="button" class="reaction-pill ${r.reacted ? 'active' : ''}"
-                                data-post-id="${postIdEsc}" data-emoji="${emoji}"
-                                onclick="toggleReaction(this.dataset.postId, this.dataset.emoji)"
-                                aria-label="Reaktion ${emoji}">
-                                <span>${emoji}</span>${r.count > 0 ? `<span>${r.count}</span>` : ''}
-                            </button>
-                        `;
-                    }).join('')}
+                    ${pillsHtml}
+                    ${totalCount > 0 ? `<button type="button" class="reaction-who-btn" data-post-id="${postIdEsc}" onclick="openReactionsList(this.dataset.postId)">Wer? (${totalCount})</button>` : ''}
                 </div>
             `;
+        }
+
+        async function openReactionsList(postId) {
+            const modal = document.getElementById('usersModal');
+            const wasOpen = modal.classList.contains('open');
+            modal.classList.add('open');
+            if (!wasOpen) history.pushState({ modal: 'users' }, '', '');
+            document.getElementById('usersModalTitle').textContent = 'Reaktionen ✨';
+            const listContainer = document.getElementById('usersModalList');
+            listContainer.innerHTML = '<div style="text-align: center; padding: 40px 20px; color: var(--color-text-secondary); font-size: 13px;">Lade Reaktionen...</div>';
+
+            try {
+                const { data: rows, error } = await supabaseClient
+                    .from('post_reactions')
+                    .select('user_id, emoji')
+                    .eq('post_id', postId);
+                if (error) throw error;
+                if (!rows || rows.length === 0) {
+                    listContainer.innerHTML = '<div style="text-align: center; padding: 40px 20px; color: var(--color-text-secondary); font-size: 13px;">Noch keine Reaktionen.</div>';
+                    return;
+                }
+
+                const byUser = new Map();
+                for (const r of rows) {
+                    const uid = String(r.user_id);
+                    if (!byUser.has(uid)) byUser.set(uid, []);
+                    byUser.get(uid).push(r.emoji);
+                }
+
+                const userIds = [...byUser.keys()];
+                const { data: usersData, error: uErr } = await supabaseClient
+                    .from('users')
+                    .select('id, username, display_name, user_color, avatar_url')
+                    .in('id', userIds);
+                if (uErr) throw uErr;
+
+                const usersMap = new Map((usersData || []).map(u => [String(u.id), u]));
+                listContainer.innerHTML = userIds.map(uid => {
+                    const u = usersMap.get(uid);
+                    if (!u) return '';
+                    const color = sanitizeColor(u.user_color);
+                    const emojis = (byUser.get(uid) || []).join(' ');
+                    return `
+                        <div class="search-result-item" data-username="${escapeHTML(u.username || '')}" onclick="closeUsersModal(); closePostModal(); viewUserProfile(this.dataset.username)">
+                            <div class="avatar" style="background: ${color}22; color: ${color};">
+                                ${renderAvatarInner(u.avatar_url, u.display_name, u.username)}
+                            </div>
+                            <div style="flex: 1; min-width: 0;">
+                                <div style="font-weight: 600; font-size: 14px;">${escapeHTML(u.display_name || u.username)}</div>
+                                <div style="font-size: 12px; color: var(--color-text-secondary);">@${escapeHTML(u.username || '')}</div>
+                            </div>
+                            <div style="font-size: 18px; letter-spacing: 2px;">${escapeHTML(emojis)}</div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error('Reaktionen-Liste Fehler:', err);
+                listContainer.innerHTML = '<div style="text-align: center; padding: 40px 20px; color: var(--color-error); font-size: 13px;">Fehler beim Laden.</div>';
+            }
         }
 
         function syncPostReactionsUI(postId) {
@@ -4297,6 +4780,14 @@
 
         // --- History API (Android "Zurück" Button) ---
         window.addEventListener('popstate', (event) => {
+            if (document.getElementById('wrappedModal').classList.contains('open')) {
+                closeWrappedModal();
+                return;
+            }
+            if (document.getElementById('legalModal').classList.contains('open')) {
+                closeLegalModal();
+                return;
+            }
             if (document.getElementById('lightboxModal').classList.contains('open')) {
                 closeLightbox();
                 return;
@@ -4346,12 +4837,12 @@
                 viewUserProfile(event.state.username, false);
             } else if (event.state && event.state.view) {
                 switchView(event.state.view, false);
-            } else if (state.isAuthenticated) {
+            } else if (state.currentView !== 'feed') {
                 switchView('feed', false);
             }
         });
 
-        // --- Shared Post Card Renderer (Editorial 2.1) ---
+        // --- Shared Post Card Renderer (Editorial 2.5) ---
         function renderPostCard(post, { inModal = false } = {}) {
             const isOwner = state.currentUser && String(post.user.id) === String(state.currentUser.id);
             const color = sanitizeColor(post.user.color);
@@ -4367,6 +4858,7 @@
             const deleteClick = inModal
                 ? `deletePost(this.dataset.postId, true)`
                 : `deletePost(this.dataset.postId, false)`;
+            const taggedUsers = Array.isArray(post.taggedUsers) ? post.taggedUsers : [];
 
             return `
                 <article class="post-card ${inModal ? 'in-modal' : ''}" data-post-id="${postIdEsc}">
@@ -4405,7 +4897,7 @@
 
                         ${isOwner ? `
                             <div class="post-owner-actions">
-                                <button type="button" class="btn-icon" data-post-id="${postIdEsc}" onclick="${editClick}" style="color: var(--color-text-secondary); width: 32px; height: 32px;" title="Text bearbeiten" aria-label="Text bearbeiten">
+                                <button type="button" class="btn-icon" data-post-id="${postIdEsc}" onclick="${editClick}" style="color: var(--color-text-secondary); width: 32px; height: 32px;" title="Beitrag bearbeiten" aria-label="Beitrag bearbeiten">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;">
                                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                                         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
@@ -4471,7 +4963,13 @@
 
                     <div class="like-count" data-post-id="${postIdEsc}" onclick="openLikesList(this.dataset.postId)">${post.likes} Gefällt mir</div>
                     ${post.tag ? `<div class="post-tag-pill">${escapeHTML(post.tag)}</div>` : ''}
-                    <div class="post-caption"><strong>${escapeHTML(post.user.username)}</strong> ${escapeHTML(post.caption)}</div>
+                    ${taggedUsers.length > 0 ? `
+                        <div class="post-tagged-people">
+                            <span>👥 Mit</span>
+                            ${taggedUsers.map((tu, idx) => `<span class="post-tagged-link" data-username="${escapeHTML(tu.username || '')}" onclick="${userClick}">@${escapeHTML(tu.username || '')}</span>${idx < taggedUsers.length - 1 ? '<span>,</span>' : ''}`).join('')}
+                        </div>
+                    ` : ''}
+                    <div class="post-caption"><strong>${escapeHTML(post.user.username)}</strong> ${highlightMentions(post.caption)}</div>
 
                     ${post.commentCount > 2 ? `
                         <div class="post-more-comments" data-post-id="${postIdEsc}" onclick="openComments(this.dataset.postId)">
@@ -4590,8 +5088,9 @@
                 </div>
 
                 <div id="uploadPreview" class="upload-preview ${safePreview ? 'active' : ''}">
-                    <div class="upload-preview-img" id="uploadPreviewFrame">
-                        <img id="previewImage" src="${escapeHTML(safePreview)}" alt="Vorschau" style="${getUploadPreviewImgStyle()}">
+                    <div class="crop-canvas-wrap" id="cropCanvasWrap">
+                        <canvas id="cropPreviewCanvas"></canvas>
+                        <div class="crop-drag-hint" id="cropDragHint" style="display: none;">👆 Ziehen zum Ausrichten</div>
                     </div>
                     <div class="upload-edit-bar">
                         <div class="upload-edit-row">
@@ -4603,6 +5102,12 @@
                             </div>
                         </div>
                         <div class="upload-edit-row">
+                            <span class="upload-edit-label">Zoom</span>
+                            <input type="range" id="uploadZoomSlider" class="crop-zoom-slider" min="1" max="3" step="0.05" value="${state.uploadZoom || 1}" oninput="setUploadZoom(this.value)" aria-label="Zoom">
+                            <button type="button" class="upload-edit-pill" onclick="rotateUploadImage()" title="Um 90° drehen">↻ 90°</button>
+                            <button type="button" class="upload-edit-pill" onclick="resetUploadCrop()" title="Zurücksetzen">Reset</button>
+                        </div>
+                        <div class="upload-edit-row">
                             <span class="upload-edit-label">Look</span>
                             <div class="upload-edit-pills" id="uploadFilterPills">
                                 ${Object.entries(ANALOG_FILTERS).map(([id, cfg]) => `
@@ -4612,12 +5117,20 @@
                         </div>
                     </div>
                     <button type="button" class="prompt-chip-btn" onclick="applyWeeklyPromptToCaption()">✨ Impuls als Text übernehmen</button>
-                    <textarea id="captionInput" class="upload-caption-input" maxlength="${CAPTION_MAX}" placeholder="Erzähl kurz, was dahintersteckt..." oninput="document.getElementById('captionCounter').textContent = this.value.length"></textarea>
+                    <div style="position: relative;">
+                        <textarea id="captionInput" class="upload-caption-input" maxlength="${CAPTION_MAX}" placeholder="Erzähl kurz, was dahintersteckt (mit @name zum Erwähnen)..." oninput="document.getElementById('captionCounter').textContent = this.value.length; handleCaptionMentionInput(this, 'uploadCaptionMentionDropdown')"></textarea>
+                        <div class="tag-search-dropdown" id="uploadCaptionMentionDropdown"></div>
+                    </div>
                     <div class="char-counter"><span id="captionCounter">0</span>/${CAPTION_MAX}</div>
                     <div class="upload-tag-section">
                         <input type="text" id="uploadTagInput" class="form-input" maxlength="35" placeholder="📍 Ort oder Stimmung (optional, z. B. Gardasee)">
                         <div class="upload-tag-chips">
                             ${MOOD_TAGS.map(m => `<button type="button" class="upload-tag-chip" data-mood="${escapeHTML(m)}" onclick="selectUploadMoodTag(this)">${escapeHTML(m)}</button>`).join('')}
+                        </div>
+                        <div class="people-tag-box">
+                            <input type="text" id="uploadPeopleTagInput" class="form-input" maxlength="30" placeholder="👥 Personen markieren (z. B. Lisa)..." oninput="searchPeopleForTag(this.value, 'upload')">
+                            <div class="tag-search-dropdown" id="uploadPeopleTagDropdown"></div>
+                            <div class="people-tag-chips" id="uploadPeopleTagChips"></div>
                         </div>
                     </div>
                     <div class="upload-actions">
@@ -4626,6 +5139,9 @@
                     </div>
                 </div>
             `;
+            renderTaggedPeopleChips('upload');
+            bindCropCanvasEvents();
+            if (safePreview && cropSourceImg) drawCropPreviewCanvas();
         }
 
         function renderWeeklyBanner() {
@@ -5086,9 +5602,12 @@
                                 : `${circlePosts.length} Momente im Freundeskreis · ${totalLikes} Likes`}
                         </div>
                         <div class="feed-highlight-actions">
-                            ${ownPosts.length > 0
-                                ? `<button type="button" class="collage-btn story-btn" onclick="exportMonthlyStoryCard()">📲 Story-Karte (9:16)</button>`
-                                : `<button type="button" class="collage-btn story-btn" data-post-id="${escapeHTML(topPost.id)}" onclick="openPostModal(this.dataset.postId)">Highlight ansehen</button>`}
+                            ${ctx.mode === 'year' && ownPosts.length > 0
+                                ? `<button type="button" class="collage-btn story-btn" data-year="${ctx.year}" onclick="openWrappedModal(Number(this.dataset.year))">✨ Wrapped starten</button>
+                                   <button type="button" class="collage-btn" onclick="exportMonthlyStoryCard()">📲 Story-Karte</button>`
+                                : ownPosts.length > 0
+                                    ? `<button type="button" class="collage-btn story-btn" onclick="exportMonthlyStoryCard()">📲 Story-Karte (9:16)</button>`
+                                    : `<button type="button" class="collage-btn story-btn" data-post-id="${escapeHTML(topPost.id)}" onclick="openPostModal(this.dataset.postId)">Highlight ansehen</button>`}
                         </div>
                     </div>
                     <button type="button" class="btn-icon" style="width: 30px; height: 30px; color: var(--color-text-secondary); align-self: flex-start;" data-key="${escapeHTML(ctx.key)}" onclick="dismissMonthlyRecap(this.dataset.key)" aria-label="Rückblick schließen">
@@ -5098,6 +5617,316 @@
                     </button>
                 </div>
             `;
+        }
+
+        // --- Interaktives 4-Slide Jahres-Wrapped ---
+        function openWrappedModal(year = new Date().getFullYear()) {
+            if (!state.currentUser) return;
+            state.wrappedYear = year;
+            state.wrappedSlide = 0;
+            const modal = document.getElementById('wrappedModal');
+            if (!modal) return;
+            const wasOpen = modal.classList.contains('open');
+            modal.classList.add('open');
+            if (!wasOpen) history.pushState({ modal: 'wrapped' }, '', '');
+            renderWrappedSlide();
+        }
+
+        function closeWrappedModal() {
+            const modal = document.getElementById('wrappedModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        function wrappedStep(delta) {
+            const next = state.wrappedSlide + delta;
+            if (next < 0) return;
+            if (next > 3) {
+                closeWrappedModal();
+                return;
+            }
+            state.wrappedSlide = next;
+            renderWrappedSlide();
+        }
+
+        function renderWrappedSlide() {
+            if (!state.currentUser) return;
+            const year = state.wrappedYear || new Date().getFullYear();
+            const slide = state.wrappedSlide || 0;
+            const myId = String(state.currentUser.id);
+
+            // Alle eigenen Posts des Jahres (aus state.posts + state.profilePosts dedupliziert)
+            const seen = new Set();
+            const ownYearPosts = [];
+            [...(state.posts || []), ...(state.profilePosts || [])].forEach(p => {
+                if (String(p.user.id) !== myId) return;
+                if (seen.has(String(p.id))) return;
+                const info = getISOWeekInfo(new Date(p.timestamp));
+                if (info.year === year) {
+                    seen.add(String(p.id));
+                    ownYearPosts.push(p);
+                }
+            });
+            ownYearPosts.sort((a, b) => b.timestamp - a.timestamp);
+
+            const totalWeeks = getISOWeekInfo(new Date(year, 11, 28)).week;
+            const weekSet = new Set(ownYearPosts.map(p => getISOWeekInfo(new Date(p.timestamp)).week));
+            const totalLikes = ownYearPosts.reduce((s, p) => s + (p.likes || 0), 0);
+            const totalComments = ownYearPosts.reduce((s, p) => s + (p.commentCount || 0), 0);
+
+            // Längste zusammenhängende Wochen-Serie in diesem Jahr
+            const sortedWeeks = [...weekSet].sort((a, b) => a - b);
+            let longestStreak = 0, curStreak = 0, prevW = -10;
+            for (const w of sortedWeeks) {
+                curStreak = (w === prevW + 1) ? curStreak + 1 : 1;
+                if (curStreak > longestStreak) longestStreak = curStreak;
+                prevW = w;
+            }
+
+            const topPost = [...ownYearPosts].sort((a, b) => (b.likes || 0) - (a.likes || 0))[0] || null;
+
+            // Häufigste Stimmung/Tag
+            const tagCounts = new Map();
+            ownYearPosts.forEach(p => {
+                const t = (p.tag || '').trim();
+                if (t) tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+            });
+            const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+
+            const progEl = document.getElementById('wrappedProgressRow');
+            if (progEl) {
+                progEl.innerHTML = [0, 1, 2, 3].map(i => `<div class="wrapped-progress-seg ${i <= slide ? 'active' : ''}"></div>`).join('');
+            }
+            const topLbl = document.getElementById('wrappedTopLabel');
+            if (topLbl) topLbl.textContent = `WICTURE WRAPPED · ${year}`;
+
+            const stage = document.getElementById('wrappedStage');
+            const nav = document.getElementById('wrappedNav');
+            if (!stage || !nav) return;
+
+            if (ownYearPosts.length === 0) {
+                stage.innerHTML = `
+                    <div class="wrapped-kicker">Dein Jahr ${year}</div>
+                    <div class="wrapped-title">Noch ganz ruhig in ${year} 📸</div>
+                    <div class="wrapped-sub">Sobald du deine ersten Wochenfotos geteilt hast, wartet hier dein persönlicher Jahresrückblick.</div>
+                `;
+                nav.innerHTML = `<button type="button" class="wrapped-nav-btn primary" onclick="closeWrappedModal()">Zurück</button>`;
+                return;
+            }
+
+            if (slide === 0) {
+                stage.innerHTML = `
+                    <div class="wrapped-kicker">Dein Jahr in Zahlen</div>
+                    <div class="wrapped-title">${weekSet.size} echte ${weekSet.size === 1 ? 'Woche' : 'Wochen'} in ${year}</div>
+                    <div class="wrapped-sub">Ein ruhiger Blick zurück auf deine festgehaltenen Momente – ganz ohne Algorithmus.</div>
+                    <div class="wrapped-stats-grid">
+                        <div class="wrapped-stat-box">
+                            <div class="wrapped-stat-num">${weekSet.size} / ${totalWeeks}</div>
+                            <div class="wrapped-stat-lbl">Wochen festgehalten</div>
+                        </div>
+                        <div class="wrapped-stat-box">
+                            <div class="wrapped-stat-num">🔥 ${longestStreak}</div>
+                            <div class="wrapped-stat-lbl">Längste Serie (Wochen)</div>
+                        </div>
+                        <div class="wrapped-stat-box">
+                            <div class="wrapped-stat-num">❤️ ${totalLikes}</div>
+                            <div class="wrapped-stat-lbl">Likes erhalten</div>
+                        </div>
+                        <div class="wrapped-stat-box">
+                            <div class="wrapped-stat-num">💬 ${totalComments}</div>
+                            <div class="wrapped-stat-lbl">Kommentare</div>
+                        </div>
+                    </div>
+                `;
+            } else if (slide === 1) {
+                const safeImg = topPost ? sanitizeUrl(topPost.image) : '';
+                const kwStr = topPost ? getShortKWLabel(topPost.timestamp) : '';
+                stage.innerHTML = `
+                    <div class="wrapped-kicker">Dein Highlight-Moment ${year}</div>
+                    <div class="wrapped-title">Meistgeliktes Foto ⭐</div>
+                    ${safeImg ? `<img class="wrapped-hero-img" src="${escapeHTML(safeImg)}" alt="Top Foto ${year}">` : ''}
+                    <div style="font-size: 13px; font-weight: 700; color: #7ee8f2; margin-bottom: 4px;">
+                        ${escapeHTML(kwStr)} · ❤️ ${topPost.likes || 0} Likes${topPost.tag ? ` · ${escapeHTML(topPost.tag)}` : ''}
+                    </div>
+                    <div class="wrapped-sub">${escapeHTML(topPost.caption || 'Dein Lieblingsmoment des Jahres')}</div>
+                `;
+            } else if (slide === 2) {
+                let cells = '';
+                for (let w = 1; w <= totalWeeks; w++) {
+                    cells += `<span class="wrapped-mosaic-cell ${weekSet.has(w) ? 'on' : ''}"></span>`;
+                }
+                stage.innerHTML = `
+                    <div class="wrapped-kicker">52-Wochen-Mosaik</div>
+                    <div class="wrapped-title">Dein ${year} auf einen Blick</div>
+                    <div class="wrapped-mosaic-grid">${cells}</div>
+                    ${topTags.length > 0 ? `
+                        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 10px;">
+                            ${topTags.map(([t, c]) => `<span style="background: rgba(255,255,255,0.14); padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 600;">${escapeHTML(t)} (${c}×)</span>`).join('')}
+                        </div>
+                    ` : ''}
+                    <div class="wrapped-sub">Jedes leuchtende Feld ist eine Woche, die du für immer festgehalten hast.</div>
+                `;
+            } else {
+                stage.innerHTML = `
+                    <div class="wrapped-kicker">Danke für ein echtes ${year} ✨</div>
+                    <div class="wrapped-title">Auf ${year + 1}, Woche für Woche!</div>
+                    <div class="wrapped-sub" style="margin-bottom: 22px;">Teile deine 9:16-Jahreskarte mit deinen Freunden oder lade sie über deinen Link für ${year + 1} ein.</div>
+                    <button type="button" class="wrapped-nav-btn primary" style="width: 100%; max-width: 300px; margin-bottom: 10px;" onclick="exportWrappedStoryCard(${year})">
+                        📲 9:16-Jahreskarte teilen
+                    </button>
+                    <button type="button" class="wrapped-nav-btn" style="width: 100%; max-width: 300px;" onclick="inviteFriends()">
+                        🤝 Freunde für ${year + 1} einladen
+                    </button>
+                `;
+            }
+
+            nav.innerHTML = `
+                <button type="button" class="wrapped-nav-btn" onclick="wrappedStep(-1)" ${slide === 0 ? 'disabled' : ''}>← Zurück</button>
+                <button type="button" class="wrapped-nav-btn primary" onclick="wrappedStep(1)">${slide === 3 ? 'Fertig ✨' : 'Weiter →'}</button>
+            `;
+        }
+
+        async function exportWrappedStoryCard(year) {
+            if (!state.currentUser) return;
+            const prevCtx = {
+                mode: 'year',
+                key: `year_${year}`,
+                year: year,
+                label: `Wicture Wrapped ${year}`,
+                eyebrow: `WICTURE WRAPPED  ·  ${year}`
+            };
+            const ownPosts = getPostsForRecapContext(prevCtx, true);
+            if (!ownPosts.length) return showToast(`Keine eigenen Fotos in ${year}.`);
+            // Temporarily set wrappedYear context and reuse exportMonthlyStoryCard for year
+            await exportYearWrappedImage(year, ownPosts);
+        }
+
+        async function exportYearWrappedImage(year, ownPosts) {
+            showToast(`Jahreskarte ${year} wird erstellt...`);
+            try {
+                const pickCount = ownPosts.length >= 9 ? 9 : ownPosts.length >= 6 ? 6 : ownPosts.length >= 4 ? 4 : ownPosts.length;
+                const posts = ownPosts.slice(0, pickCount);
+                const totalLikes = ownPosts.reduce((s, p) => s + (p.likes || 0), 0);
+                const totalWeeks = getISOWeekInfo(new Date(year, 11, 28)).week;
+                const weekSet = new Set(ownPosts.map(p => getISOWeekInfo(new Date(p.timestamp)).week));
+
+                const W = 1080, H = 1920, pad = 72, innerW = W - pad * 2;
+                const canvas = document.createElement('canvas');
+                canvas.width = W; canvas.height = H;
+                const ctx2d = canvas.getContext('2d');
+
+                const bgGrad = ctx2d.createLinearGradient(0, 0, W, H);
+                bgGrad.addColorStop(0, '#132D33');
+                bgGrad.addColorStop(0.55, '#194D57');
+                bgGrad.addColorStop(1, '#142022');
+                ctx2d.fillStyle = bgGrad;
+                ctx2d.fillRect(0, 0, W, H);
+
+                ctx2d.fillStyle = '#7EE8F2';
+                ctx2d.font = '700 26px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx2d.fillText(`WICTURE WRAPPED  ·  ${year}`, pad, 132);
+
+                ctx2d.fillStyle = '#FFFFFF';
+                ctx2d.font = '600 62px Georgia, serif';
+                ctx2d.fillText(`Mein Jahr ${year}`, pad, 208);
+
+                ctx2d.fillStyle = 'rgba(255,255,255,0.82)';
+                ctx2d.font = '500 28px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx2d.fillText(`@${state.currentUser.username}  ·  ${weekSet.size} / ${totalWeeks} Wochen  ·  ❤️ ${totalLikes}`, pad, 260);
+
+                const cardX = pad, cardY = 304, cardW = innerW, cardH = 1044;
+                ctx2d.save();
+                drawRoundedRectPath(ctx2d, cardX, cardY, cardW, cardH, 34);
+                ctx2d.fillStyle = 'rgba(255,255,255,0.10)';
+                ctx2d.fill();
+                ctx2d.lineWidth = 2;
+                ctx2d.strokeStyle = 'rgba(255,255,255,0.22)';
+                ctx2d.stroke();
+                ctx2d.restore();
+
+                const images = await Promise.all(posts.map(p => loadCrossOriginImage(sanitizeUrl(p.image)).catch(() => null)));
+                const boxX = cardX + 26, boxY = cardY + 26, boxW = cardW - 52, boxH = cardH - 52;
+                const rects = [];
+                if (pickCount === 1) {
+                    rects.push({ x: boxX, y: boxY, w: boxW, h: boxH });
+                } else if (pickCount === 2) {
+                    const gap = 22, rh = Math.floor((boxH - gap) / 2);
+                    rects.push({ x: boxX, y: boxY, w: boxW, h: rh }, { x: boxX, y: boxY + rh + gap, w: boxW, h: rh });
+                } else if (pickCount === 3) {
+                    const gap = 22, topH = 510, botH = boxH - topH - gap, halfW = Math.floor((boxW - gap) / 2);
+                    rects.push({ x: boxX, y: boxY, w: boxW, h: topH }, { x: boxX, y: boxY + topH + gap, w: halfW, h: botH }, { x: boxX + halfW + gap, y: boxY + topH + gap, w: halfW, h: botH });
+                } else {
+                    const cols = pickCount === 9 ? 3 : 2, rows = Math.ceil(pickCount / cols), gap = pickCount === 9 ? 18 : 22;
+                    const tw = Math.floor((boxW - gap * (cols - 1)) / cols), th = Math.floor((boxH - gap * (rows - 1)) / rows);
+                    for (let i = 0; i < pickCount; i++) rects.push({ x: boxX + (i % cols) * (tw + gap), y: boxY + Math.floor(i / cols) * (th + gap), w: tw, h: th });
+                }
+
+                rects.forEach((rect, idx) => {
+                    const img = images[idx], post = posts[idx];
+                    ctx2d.save();
+                    drawRoundedRectPath(ctx2d, rect.x, rect.y, rect.w, rect.h, 20);
+                    ctx2d.clip();
+                    ctx2d.fillStyle = 'rgba(255,255,255,0.12)';
+                    ctx2d.fillRect(rect.x, rect.y, rect.w, rect.h);
+                    if (img) {
+                        const scale = Math.max(rect.w / img.naturalWidth, rect.h / img.naturalHeight);
+                        const sw = img.naturalWidth * scale, sh = img.naturalHeight * scale;
+                        ctx2d.drawImage(img, rect.x + (rect.w - sw) / 2, rect.y + (rect.h - sh) / 2, sw, sh);
+                    }
+                    const kwLabel = getShortKWLabel(post.timestamp);
+                    ctx2d.font = '700 22px -apple-system, BlinkMacSystemFont, sans-serif';
+                    const pillW = ctx2d.measureText(kwLabel).width + 26;
+                    drawRoundedRectPath(ctx2d, rect.x + 14, rect.y + rect.h - 52, pillW, 36, 18);
+                    ctx2d.fillStyle = 'rgba(19,45,51,0.78)';
+                    ctx2d.fill();
+                    ctx2d.fillStyle = '#FFFFFF';
+                    ctx2d.fillText(kwLabel, rect.x + 27, rect.y + rect.h - 27);
+                    ctx2d.restore();
+                });
+
+                // 52-week mosaic strip
+                const mCardY = 1380, mCardH = 236;
+                drawRoundedRectPath(ctx2d, cardX, mCardY, cardW, mCardH, 28);
+                ctx2d.fillStyle = 'rgba(255,255,255,0.10)';
+                ctx2d.fill();
+                ctx2d.fillStyle = '#FFFFFF';
+                ctx2d.font = '700 24px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx2d.fillText(`52-Wochen-Mosaik ${year}`, cardX + 32, mCardY + 46);
+                const mCols = 13, mGap = 10, mPadX = 32;
+                const mCellW = Math.floor((cardW - mPadX * 2 - mGap * (mCols - 1)) / mCols);
+                for (let w = 1; w <= totalWeeks; w++) {
+                    const c = (w - 1) % mCols, r = Math.floor((w - 1) / mCols);
+                    drawRoundedRectPath(ctx2d, cardX + mPadX + c * (mCellW + mGap), mCardY + 68 + r * (28 + mGap), mCellW, 28, 7);
+                    ctx2d.fillStyle = weekSet.has(w) ? '#5EEAD4' : 'rgba(255,255,255,0.16)';
+                    ctx2d.fill();
+                }
+
+                ctx2d.textAlign = 'center';
+                ctx2d.fillStyle = 'rgba(255,255,255,0.78)';
+                ctx2d.font = '500 28px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx2d.fillText('Ein Foto pro Woche. Nicht mehr, nicht weniger.', W / 2, 1698);
+                drawRoundedRectPath(ctx2d, (W - 340) / 2, 1738, 340, 76, 38);
+                ctx2d.fillStyle = '#FFFFFF';
+                ctx2d.fill();
+                ctx2d.fillStyle = '#132D33';
+                ctx2d.font = '700 32px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx2d.fillText('wicture.app', W / 2, 1787);
+                ctx2d.textAlign = 'left';
+
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.93));
+                const fileName = `wicture_wrapped_${year}_${state.currentUser.username}.jpg`;
+                const file = new File([blob], fileName, { type: 'image/jpeg' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], title: `Wicture Wrapped ${year}`, text: `Mein Jahr ${year} auf Wicture ✨ ${getPersonalInviteUrl()}` });
+                } else {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url; a.download = fileName; a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 5000);
+                    showToast(`Jahreskarte ${year} gespeichert! ✨`);
+                }
+            } catch (err) {
+                if (err && err.name !== 'AbortError') showToast('Jahreskarte konnte nicht erstellt werden.');
+            }
         }
 
         async function exportMonthlyStoryCard(customYear = null, customMonthIndex = null) {
@@ -5851,49 +6680,85 @@
         }
 
         // --- 52-Week Year Mosaic & Collage Export ---
+        function changeMosaicYear(delta) {
+            const nextYear = (state.mosaicYear || getISOWeekInfo(new Date()).year) + delta;
+            state.mosaicYear = nextYear;
+            if (state.lastProfileContext) {
+                const { userProfile, userPosts, followersCount, followingCount, isOwnProfile } = state.lastProfileContext;
+                const content = document.getElementById('profileContent');
+                if (content) {
+                    content.innerHTML = renderProfileMarkup(userProfile, userPosts, followersCount, followingCount, isOwnProfile);
+                }
+            }
+        }
+
         function renderYearMosaic(userPosts, isOwnProfile) {
-            const { week: currentWeek, year: currentYear } = getISOWeekInfo(new Date());
-            const totalWeeks = getISOWeekInfo(new Date(currentYear, 11, 28)).week;
+            const { week: currentWeek, year: nowYear } = getISOWeekInfo(new Date());
+            const yearsSet = new Set([nowYear]);
+            for (const post of userPosts) {
+                yearsSet.add(getISOWeekInfo(new Date(post.timestamp)).year);
+            }
+            const availableYears = [...yearsSet].sort((a, b) => a - b);
+            const minYear = availableYears[0];
+            const maxYear = availableYears[availableYears.length - 1];
+
+            let displayYear = state.mosaicYear || nowYear;
+            if (displayYear < minYear || displayYear > maxYear) {
+                displayYear = nowYear;
+                state.mosaicYear = displayYear;
+            }
+
+            const totalWeeks = getISOWeekInfo(new Date(displayYear, 11, 28)).week;
             const weekPostMap = new Map();
 
             for (const post of userPosts) {
                 const info = getISOWeekInfo(new Date(post.timestamp));
-                if (info.year === currentYear && !weekPostMap.has(info.week)) {
+                if (info.year === displayYear && !weekPostMap.has(info.week)) {
                     weekPostMap.set(info.week, post);
                 }
             }
 
             const postedCount = weekPostMap.size;
+            const isCurrentYear = displayYear === nowYear;
             let cellsHtml = '';
             for (let w = 1; w <= totalWeeks; w++) {
                 const post = weekPostMap.get(w);
                 if (post) {
-                    cellsHtml += `<button type="button" class="mosaic-cell posted" title="KW ${w}, ${currentYear}" aria-label="Foto aus KW ${w}" data-post-id="${escapeHTML(post.id)}" onclick="openPostModal(this.dataset.postId)"></button>`;
-                } else if (w === currentWeek) {
+                    cellsHtml += `<button type="button" class="mosaic-cell posted" title="KW ${w}, ${displayYear}" aria-label="Foto aus KW ${w}" data-post-id="${escapeHTML(post.id)}" onclick="openPostModal(this.dataset.postId)"></button>`;
+                } else if (isCurrentYear && w === currentWeek) {
                     const action = isOwnProfile ? `onclick="switchView('upload')"` : '';
                     cellsHtml += `<button type="button" class="mosaic-cell current-open" title="KW ${w} (Aktuelle Woche)" aria-label="Aktuelle Woche KW ${w}" ${action}></button>`;
-                } else if (w < currentWeek) {
-                    cellsHtml += `<span class="mosaic-cell past-empty" title="KW ${w}, ${currentYear}"></span>`;
+                } else if (!isCurrentYear || w < currentWeek) {
+                    cellsHtml += `<span class="mosaic-cell past-empty" title="KW ${w}, ${displayYear}"></span>`;
                 } else {
-                    cellsHtml += `<span class="mosaic-cell future" title="KW ${w}, ${currentYear}"></span>`;
+                    cellsHtml += `<span class="mosaic-cell future" title="KW ${w}, ${displayYear}"></span>`;
                 }
             }
 
             return `
                 <div class="year-mosaic-card">
                     <div class="year-mosaic-header">
-                        <span class="year-mosaic-title">Jahr ${currentYear} in Wochen</span>
+                        <div class="year-switcher">
+                            ${availableYears.length > 1 ? `<button type="button" class="year-switch-btn" onclick="changeMosaicYear(-1)" ${displayYear <= minYear ? 'disabled' : ''} aria-label="Vorheriges Jahr">◀</button>` : ''}
+                            <span class="year-mosaic-title">Jahr ${displayYear} in Wochen</span>
+                            ${availableYears.length > 1 ? `<button type="button" class="year-switch-btn" onclick="changeMosaicYear(1)" ${displayYear >= maxYear ? 'disabled' : ''} aria-label="Nächstes Jahr">▶</button>` : ''}
+                        </div>
                         <span class="year-mosaic-meta">${postedCount} / ${totalWeeks} Wochen</span>
                     </div>
                     <div class="year-mosaic-grid">${cellsHtml}</div>
                     <div class="year-mosaic-footer">
                         <div class="mosaic-legend">
                             <span><i class="mosaic-legend-dot" style="background: var(--color-primary);"></i>Gepostet</span>
-                            <span><i class="mosaic-legend-dot" style="border: 1.5px solid var(--color-primary);"></i>KW ${currentWeek}</span>
+                            ${isCurrentYear ? `<span><i class="mosaic-legend-dot" style="border: 1.5px solid var(--color-primary);"></i>KW ${currentWeek}</span>` : ''}
                         </div>
                         ${isOwnProfile && userPosts.length >= 1 ? `
                             <div class="mosaic-actions">
-                                <button type="button" class="collage-btn story-btn" onclick="exportStoryCard()">
+                                ${postedCount > 0 ? `
+                                    <button type="button" class="collage-btn story-btn" data-year="${displayYear}" onclick="openWrappedModal(Number(this.dataset.year))">
+                                        ✨ Wrapped
+                                    </button>
+                                ` : ''}
+                                <button type="button" class="collage-btn" onclick="exportStoryCard()">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
                                         <rect x="6" y="2" width="12" height="20" rx="2.5"/>
                                         <line x1="10" y1="18" x2="14" y2="18"/>
@@ -7283,12 +8148,14 @@
                         : n.type === 'comment'
                             ? 'hat kommentiert 💬'
                             : n.type === 'mention'
-                                ? 'hat dich in einem Kommentar erwähnt 🔔'
-                                : n.type === 'nudge'
-                                    ? 'hat dich für dein Wochenfoto angestupst 👋'
-                                    : n.type === 'reaction'
-                                        ? 'hat auf dein Foto reagiert ✨'
-                                        : 'folgt dir jetzt 👤';
+                                ? 'hat dich erwähnt 🔔'
+                                : n.type === 'tag'
+                                    ? 'hat dich in einem Wochenfoto markiert 📸'
+                                    : n.type === 'nudge'
+                                        ? 'hat dich für dein Wochenfoto angestupst 👋'
+                                        : n.type === 'reaction'
+                                            ? 'hat auf dein Foto reagiert ✨'
+                                            : 'folgt dir jetzt 👤';
 
                     const color = sanitizeColor(n.actor.user_color);
                     const hasPost = Boolean(n.post_id);
@@ -7469,36 +8336,217 @@
             }
         }
 
-        function getUploadPreviewImgStyle() {
+        // --- Interaktiver Foto-Zuschnitt (Touch-Drag, Zoom, 90° Drehen) & Personen-Markierung ---
+        let cropSourceImg = null;
+        let cropDragging = false;
+        let cropLastX = 0;
+        let cropLastY = 0;
+        let cropPinchDist = 0;
+        let cropPinchStartZoom = 1;
+        let tagSearchTimeout = null;
+        let captionMentionTimeout = null;
+
+        function buildRotatedCanvas(img, rotateDeg) {
+            const deg = ((rotateDeg || 0) % 360 + 360) % 360;
+            const natW = img.naturalWidth || img.width;
+            const natH = img.naturalHeight || img.height;
+            const swapped = (deg === 90 || deg === 270);
+            const c = document.createElement('canvas');
+            c.width = swapped ? natH : natW;
+            c.height = swapped ? natW : natH;
+            const ctx = c.getContext('2d');
+            ctx.translate(c.width / 2, c.height / 2);
+            ctx.rotate((deg * Math.PI) / 180);
+            ctx.drawImage(img, -natW / 2, -natH / 2, natW, natH);
+            return c;
+        }
+
+        function computeCropRect(rotW, rotH, cropMode, zoom, panX, panY) {
+            const z = Math.max(1, Math.min(3, Number(zoom) || 1));
+            const px = Math.max(-1, Math.min(1, Number(panX) || 0));
+            const py = Math.max(-1, Math.min(1, Number(panY) || 0));
+            const curRatio = rotW / rotH;
+            const targetRatio = cropMode === '1:1' ? 1 : cropMode === '4:5' ? 0.8 : curRatio;
+
+            let baseW = rotW;
+            let baseH = rotH;
+            if (curRatio > targetRatio) {
+                baseH = rotH;
+                baseW = rotH * targetRatio;
+            } else if (curRatio < targetRatio) {
+                baseW = rotW;
+                baseH = rotW / targetRatio;
+            }
+
+            const sw = baseW / z;
+            const sh = baseH / z;
+            const maxSlackX = Math.max(0, rotW - sw);
+            const maxSlackY = Math.max(0, rotH - sh);
+            const sx = (maxSlackX / 2) * (1 - px);
+            const sy = (maxSlackY / 2) * (1 - py);
+
+            return { sx, sy, sw, sh, maxSlackX, maxSlackY };
+        }
+
+        function drawCropPreviewCanvas(showGrid = false) {
+            const canvas = document.getElementById('cropPreviewCanvas');
+            if (!canvas || !cropSourceImg) return;
+            const rotCanvas = buildRotatedCanvas(cropSourceImg, state.uploadRotate);
+            const { sx, sy, sw, sh, maxSlackX, maxSlackY } = computeCropRect(
+                rotCanvas.width, rotCanvas.height,
+                state.uploadCrop, state.uploadZoom, state.uploadPanX, state.uploadPanY
+            );
+
+            const maxPreview = 640;
+            let outW = sw, outH = sh;
+            if (outW > outH) {
+                if (outW > maxPreview) { outH = Math.round(outH * (maxPreview / outW)); outW = maxPreview; }
+            } else if (outH > maxPreview) {
+                outW = Math.round(outW * (maxPreview / outH)); outH = maxPreview;
+            }
+            outW = Math.max(1, Math.round(outW));
+            outH = Math.max(1, Math.round(outH));
+
+            canvas.width = outW;
+            canvas.height = outH;
+            const ctx = canvas.getContext('2d');
             const filterCss = (ANALOG_FILTERS[state.uploadFilter] && ANALOG_FILTERS[state.uploadFilter].css) || 'none';
-            let ratioStyle = '';
-            if (state.uploadCrop === '1:1') ratioStyle = 'aspect-ratio: 1 / 1; object-fit: cover;';
-            else if (state.uploadCrop === '4:5') ratioStyle = 'aspect-ratio: 4 / 5; object-fit: cover;';
-            return `filter: ${filterCss}; ${ratioStyle}`;
+            const canNative = state.uploadFilter !== 'none' && typeof ctx.filter === 'string';
+            if (canNative) ctx.filter = filterCss;
+            ctx.drawImage(rotCanvas, sx, sy, sw, sh, 0, 0, outW, outH);
+            if (canNative) ctx.filter = 'none';
+            else if (state.uploadFilter !== 'none') {
+                try { applyPixelAnalogFilter(ctx, outW, outH, state.uploadFilter); } catch (e) {}
+            }
+
+            // Dezentes Drittel-Raster beim Ausrichten
+            if (showGrid) {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+                ctx.lineWidth = 1.5;
+                for (let i = 1; i <= 2; i++) {
+                    const gx = (outW / 3) * i;
+                    const gy = (outH / 3) * i;
+                    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, outH); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(outW, gy); ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            const hint = document.getElementById('cropDragHint');
+            if (hint) {
+                hint.style.display = (maxSlackX > 4 || maxSlackY > 4) && !showGrid ? 'block' : 'none';
+            }
+        }
+
+        function bindCropCanvasEvents() {
+            const wrap = document.getElementById('cropCanvasWrap');
+            if (!wrap || wrap.dataset.bound === '1') return;
+            wrap.dataset.bound = '1';
+
+            const applyDragDelta = (dx, dy) => {
+                if (!cropSourceImg) return;
+                const canvas = document.getElementById('cropPreviewCanvas');
+                if (!canvas) return;
+                const rect = canvas.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const swapped = ((state.uploadRotate || 0) % 180) !== 0;
+                const rotW = swapped ? (cropSourceImg.naturalHeight || cropSourceImg.height) : (cropSourceImg.naturalWidth || cropSourceImg.width);
+                const rotH = swapped ? (cropSourceImg.naturalWidth || cropSourceImg.width) : (cropSourceImg.naturalHeight || cropSourceImg.height);
+                const { sw, sh, maxSlackX, maxSlackY } = computeCropRect(rotW, rotH, state.uploadCrop, state.uploadZoom, state.uploadPanX, state.uploadPanY);
+
+                if (maxSlackX > 1) {
+                    const deltaX = (2 * dx * (sw / rect.width)) / maxSlackX;
+                    state.uploadPanX = Math.max(-1, Math.min(1, state.uploadPanX + deltaX));
+                }
+                if (maxSlackY > 1) {
+                    const deltaY = (2 * dy * (sh / rect.height)) / maxSlackY;
+                    state.uploadPanY = Math.max(-1, Math.min(1, state.uploadPanY + deltaY));
+                }
+                drawCropPreviewCanvas(true);
+            };
+
+            wrap.addEventListener('mousedown', (e) => {
+                if (!cropSourceImg) return;
+                cropDragging = true;
+                cropLastX = e.clientX;
+                cropLastY = e.clientY;
+                wrap.classList.add('dragging');
+                drawCropPreviewCanvas(true);
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!cropDragging) return;
+                const dx = e.clientX - cropLastX;
+                const dy = e.clientY - cropLastY;
+                cropLastX = e.clientX;
+                cropLastY = e.clientY;
+                applyDragDelta(dx, dy);
+            });
+            window.addEventListener('mouseup', () => {
+                if (!cropDragging) return;
+                cropDragging = false;
+                const w = document.getElementById('cropCanvasWrap');
+                if (w) w.classList.remove('dragging');
+                drawCropPreviewCanvas(false);
+            });
+
+            wrap.addEventListener('touchstart', (e) => {
+                if (!cropSourceImg) return;
+                if (e.touches.length === 2) {
+                    cropDragging = false;
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    cropPinchDist = Math.hypot(dx, dy) || 1;
+                    cropPinchStartZoom = state.uploadZoom || 1;
+                } else if (e.touches.length === 1) {
+                    cropDragging = true;
+                    cropLastX = e.touches[0].clientX;
+                    cropLastY = e.touches[0].clientY;
+                    wrap.classList.add('dragging');
+                    drawCropPreviewCanvas(true);
+                }
+            }, { passive: true });
+
+            wrap.addEventListener('touchmove', (e) => {
+                if (!cropSourceImg) return;
+                if (e.touches.length === 2 && cropPinchDist > 0) {
+                    e.preventDefault();
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    const dist = Math.hypot(dx, dy);
+                    const nextZoom = Math.max(1, Math.min(3, cropPinchStartZoom * (dist / cropPinchDist)));
+                    state.uploadZoom = Math.round(nextZoom * 20) / 20;
+                    const slider = document.getElementById('uploadZoomSlider');
+                    if (slider) slider.value = state.uploadZoom;
+                    drawCropPreviewCanvas(true);
+                } else if (cropDragging && e.touches.length === 1) {
+                    e.preventDefault();
+                    const dx = e.touches[0].clientX - cropLastX;
+                    const dy = e.touches[0].clientY - cropLastY;
+                    cropLastX = e.touches[0].clientX;
+                    cropLastY = e.touches[0].clientY;
+                    applyDragDelta(dx, dy);
+                }
+            }, { passive: false });
+
+            wrap.addEventListener('touchend', () => {
+                cropDragging = false;
+                cropPinchDist = 0;
+                wrap.classList.remove('dragging');
+                drawCropPreviewCanvas(false);
+            });
         }
 
         function updateUploadPreviewAppearance() {
-            const img = document.getElementById('previewImage');
-            if (img) {
-                const filterCss = (ANALOG_FILTERS[state.uploadFilter] && ANALOG_FILTERS[state.uploadFilter].css) || 'none';
-                img.style.filter = filterCss;
-                if (state.uploadCrop === '1:1') {
-                    img.style.aspectRatio = '1 / 1';
-                    img.style.objectFit = 'cover';
-                } else if (state.uploadCrop === '4:5') {
-                    img.style.aspectRatio = '4 / 5';
-                    img.style.objectFit = 'cover';
-                } else {
-                    img.style.aspectRatio = '';
-                    img.style.objectFit = '';
-                }
-            }
             document.querySelectorAll('#uploadCropPills .upload-edit-pill').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.crop === state.uploadCrop);
             });
             document.querySelectorAll('#uploadFilterPills .upload-edit-pill').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.filter === state.uploadFilter);
             });
+            const slider = document.getElementById('uploadZoomSlider');
+            if (slider) slider.value = state.uploadZoom || 1;
+            drawCropPreviewCanvas(false);
         }
 
         function setUploadCrop(cropMode) {
@@ -7506,9 +8554,220 @@
             updateUploadPreviewAppearance();
         }
 
+        function setUploadZoom(val) {
+            state.uploadZoom = Math.max(1, Math.min(3, parseFloat(val) || 1));
+            drawCropPreviewCanvas(false);
+        }
+
+        function rotateUploadImage() {
+            state.uploadRotate = ((state.uploadRotate || 0) + 90) % 360;
+            drawCropPreviewCanvas(false);
+        }
+
+        function resetUploadCrop() {
+            state.uploadCrop = 'original';
+            state.uploadZoom = 1;
+            state.uploadPanX = 0;
+            state.uploadPanY = 0;
+            state.uploadRotate = 0;
+            state.uploadFilter = 'none';
+            updateUploadPreviewAppearance();
+        }
+
         function setUploadFilter(filterMode) {
             state.uploadFilter = ANALOG_FILTERS[filterMode] ? filterMode : 'none';
             updateUploadPreviewAppearance();
+        }
+
+        // --- Personen markieren & @Erwähnungen in Bildunterschriften ---
+        function renderTaggedPeopleChips(mode) {
+            const list = mode === 'edit' ? state.editTaggedUsers : state.uploadTaggedUsers;
+            const el = document.getElementById(mode === 'edit' ? 'editPeopleTagChips' : 'uploadPeopleTagChips');
+            if (!el) return;
+            el.innerHTML = (list || []).map(u => `
+                <span class="people-tag-chip">
+                    @${escapeHTML(u.username)}
+                    <button type="button" data-uid="${escapeHTML(String(u.id))}" data-mode="${mode}" onclick="removeTaggedPerson(this.dataset.uid, this.dataset.mode)" aria-label="Markierung entfernen">×</button>
+                </span>
+            `).join('');
+        }
+
+        function addTaggedPerson(userObj, mode) {
+            const key = mode === 'edit' ? 'editTaggedUsers' : 'uploadTaggedUsers';
+            const list = state[key] || [];
+            if (list.length >= 10) {
+                showToast('Maximal 10 Personen pro Foto.');
+                return;
+            }
+            if (!list.some(u => String(u.id) === String(userObj.id))) {
+                list.push({
+                    id: String(userObj.id),
+                    username: userObj.username,
+                    display_name: userObj.display_name || userObj.username
+                });
+                state[key] = list;
+            }
+            const input = document.getElementById(mode === 'edit' ? 'editPeopleTagInput' : 'uploadPeopleTagInput');
+            const dd = document.getElementById(mode === 'edit' ? 'editPeopleTagDropdown' : 'uploadPeopleTagDropdown');
+            if (input) input.value = '';
+            if (dd) { dd.innerHTML = ''; dd.classList.remove('open'); }
+            renderTaggedPeopleChips(mode);
+        }
+
+        function removeTaggedPerson(uid, mode) {
+            const key = mode === 'edit' ? 'editTaggedUsers' : 'uploadTaggedUsers';
+            state[key] = (state[key] || []).filter(u => String(u.id) !== String(uid));
+            renderTaggedPeopleChips(mode);
+        }
+
+        function searchPeopleForTag(rawQuery, mode) {
+            const dd = document.getElementById(mode === 'edit' ? 'editPeopleTagDropdown' : 'uploadPeopleTagDropdown');
+            if (!dd || !state.currentUser) return;
+            const q = (rawQuery || '').replace(/^@+/, '').trim();
+            if (tagSearchTimeout) clearTimeout(tagSearchTimeout);
+            if (!q) {
+                dd.innerHTML = '';
+                dd.classList.remove('open');
+                return;
+            }
+            tagSearchTimeout = setTimeout(async () => {
+                try {
+                    const { data } = await supabaseClient
+                        .from('users')
+                        .select('id, username, display_name, user_color, avatar_url')
+                        .or(`username.ilike.%${q}%,display_name.ilike.%${q}%`)
+                        .neq('id', state.currentUser.id)
+                        .limit(6);
+
+                    const currentList = (mode === 'edit' ? state.editTaggedUsers : state.uploadTaggedUsers) || [];
+                    const taken = new Set(currentList.map(u => String(u.id)));
+                    const matches = (data || []).filter(u => !taken.has(String(u.id)));
+                    if (!matches.length) {
+                        dd.innerHTML = '';
+                        dd.classList.remove('open');
+                        return;
+                    }
+                    dd.innerHTML = matches.map(u => {
+                        const color = sanitizeColor(u.user_color);
+                        return `
+                            <div class="mention-item"
+                                data-uid="${escapeHTML(String(u.id))}"
+                                data-username="${escapeHTML(u.username || '')}"
+                                data-dname="${escapeHTML(u.display_name || u.username || '')}"
+                                data-mode="${mode}"
+                                onclick="addTaggedPerson({ id: this.dataset.uid, username: this.dataset.username, display_name: this.dataset.dname }, this.dataset.mode)">
+                                <div class="mention-avatar" style="background: ${color}22; color: ${color};">${renderAvatarInner(u.avatar_url, u.display_name, u.username)}</div>
+                                <div>
+                                    <div style="font-size: 13px; font-weight: 600;">${escapeHTML(u.display_name || u.username)}</div>
+                                    <div style="font-size: 11px; color: var(--color-text-secondary);">@${escapeHTML(u.username || '')}</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    dd.classList.add('open');
+                } catch (e) {}
+            }, 220);
+        }
+
+        function handleCaptionMentionInput(textarea, dropdownId) {
+            const dd = document.getElementById(dropdownId);
+            if (!dd || !state.currentUser) return;
+            const cursorPos = textarea.selectionStart;
+            const textBefore = textarea.value.substring(0, cursorPos);
+            const match = textBefore.match(/@([a-zA-Z0-9_]+)$/);
+
+            if (captionMentionTimeout) clearTimeout(captionMentionTimeout);
+            if (!match || !match[1]) {
+                dd.innerHTML = '';
+                dd.classList.remove('open');
+                return;
+            }
+            const query = match[1];
+            captionMentionTimeout = setTimeout(async () => {
+                try {
+                    const { data } = await supabaseClient
+                        .from('users')
+                        .select('id, username, display_name, user_color, avatar_url')
+                        .ilike('username', query + '%')
+                        .neq('id', state.currentUser.id)
+                        .limit(5);
+                    if (!data || !data.length) {
+                        dd.innerHTML = '';
+                        dd.classList.remove('open');
+                        return;
+                    }
+                    dd.innerHTML = data.map(u => {
+                        const color = sanitizeColor(u.user_color);
+                        return `
+                            <div class="mention-item"
+                                data-textarea="${escapeHTML(textarea.id)}"
+                                data-dropdown="${escapeHTML(dropdownId)}"
+                                data-username="${escapeHTML(u.username || '')}"
+                                onclick="insertCaptionMention(this.dataset.textarea, this.dataset.dropdown, this.dataset.username)">
+                                <div class="mention-avatar" style="background: ${color}22; color: ${color};">${renderAvatarInner(u.avatar_url, u.display_name, u.username)}</div>
+                                <div>
+                                    <div style="font-size: 13px; font-weight: 600;">@${escapeHTML(u.username || '')}</div>
+                                    <div style="font-size: 11px; color: var(--color-text-secondary);">${escapeHTML(u.display_name || '')}</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    dd.classList.add('open');
+                } catch (e) {}
+            }, 220);
+        }
+
+        function insertCaptionMention(textareaId, dropdownId, username) {
+            const input = document.getElementById(textareaId);
+            const dd = document.getElementById(dropdownId);
+            if (input) {
+                const cursorPos = input.selectionStart;
+                const textBefore = input.value.substring(0, cursorPos);
+                const match = textBefore.match(/@([a-zA-Z0-9_]*)$/);
+                if (match) {
+                    const before = input.value.substring(0, cursorPos - match[0].length);
+                    const after = input.value.substring(cursorPos);
+                    input.value = before + '@' + username + ' ' + after;
+                    const newPos = before.length + username.length + 2;
+                    input.focus();
+                    input.setSelectionRange(newPos, newPos);
+                    const counter = document.getElementById(textareaId === 'editCaptionInput' ? 'editCaptionCounter' : 'captionCounter');
+                    if (counter) counter.textContent = input.value.length;
+                }
+            }
+            if (dd) { dd.innerHTML = ''; dd.classList.remove('open'); }
+        }
+
+        async function notifyTaggedAndMentionedUsers(postId, taggedUsers, captionText, skipIds = new Set()) {
+            if (!state.currentUser || !postId) return;
+            const myId = String(state.currentUser.id);
+            const notified = new Set([...skipIds, myId]);
+
+            for (const tu of (taggedUsers || [])) {
+                const uid = String(tu.id);
+                if (!notified.has(uid)) {
+                    notified.add(uid);
+                    sendNotification(uid, 'tag', postId);
+                }
+            }
+
+            const mentionMatches = [...String(captionText || '').matchAll(/@([a-zA-Z0-9_]{3,15})/g)].map(m => m[1]);
+            const uniqueUsernames = [...new Set(mentionMatches)];
+            if (uniqueUsernames.length > 0) {
+                try {
+                    const { data } = await supabaseClient
+                        .from('users')
+                        .select('id, username')
+                        .in('username', uniqueUsernames);
+                    for (const u of (data || [])) {
+                        const uid = String(u.id);
+                        if (!notified.has(uid)) {
+                            notified.add(uid);
+                            sendNotification(uid, 'tag', postId);
+                        }
+                    }
+                } catch (e) {}
+            }
         }
 
         function handleFileSelect(e) {
@@ -7526,15 +8785,24 @@
             selectedPreviewUrl = URL.createObjectURL(file);
             state.uploadCrop = 'original';
             state.uploadFilter = 'none';
+            state.uploadZoom = 1;
+            state.uploadPanX = 0;
+            state.uploadPanY = 0;
+            state.uploadRotate = 0;
 
             const dropzoneContainer = document.getElementById('dropzoneContainer');
             const preview = document.getElementById('uploadPreview');
-            const previewImg = document.getElementById('previewImage');
 
             if (dropzoneContainer) dropzoneContainer.style.display = 'none';
-            if (previewImg) previewImg.src = selectedPreviewUrl;
             if (preview) preview.classList.add('active');
-            updateUploadPreviewAppearance();
+
+            const img = new Image();
+            img.onload = () => {
+                cropSourceImg = img;
+                bindCropCanvasEvents();
+                updateUploadPreviewAppearance();
+            };
+            img.src = selectedPreviewUrl;
             e.target.value = '';
         }
 
@@ -7545,8 +8813,14 @@
             revokeSelectedPreview();
             selectedFile = null;
             selectedIsCamera = false;
+            cropSourceImg = null;
             state.uploadCrop = 'original';
             state.uploadFilter = 'none';
+            state.uploadZoom = 1;
+            state.uploadPanX = 0;
+            state.uploadPanY = 0;
+            state.uploadRotate = 0;
+            state.uploadTaggedUsers = [];
             renderUpload();
         }
 
@@ -7576,28 +8850,21 @@
             ctx.putImageData(imgData, 0, 0);
         }
 
-        function compressImage(file, maxWidth, maxHeight, quality, cropMode = 'original', filterMode = 'none') {
+        function compressImage(file, maxWidth, maxHeight, quality, cropMode = 'original', filterMode = 'none', cropOpts = null) {
             return new Promise((resolve, reject) => {
                 const objectUrl = URL.createObjectURL(file);
                 const img = new Image();
                 img.onload = () => {
                     URL.revokeObjectURL(objectUrl);
-                    const natW = img.naturalWidth || img.width;
-                    const natH = img.naturalHeight || img.height;
-
-                    // Optional center crop (1:1 or 4:5)
-                    let sx = 0, sy = 0, sw = natW, sh = natH;
-                    if (cropMode === '1:1' || cropMode === '4:5') {
-                        const targetRatio = cropMode === '1:1' ? 1 : 0.8;
-                        const curRatio = natW / natH;
-                        if (curRatio > targetRatio) {
-                            sw = Math.round(natH * targetRatio);
-                            sx = Math.round((natW - sw) / 2);
-                        } else if (curRatio < targetRatio) {
-                            sh = Math.round(natW / targetRatio);
-                            sy = Math.round((natH - sh) / 2);
-                        }
-                    }
+                    const opts = cropOpts || {};
+                    const rotCanvas = buildRotatedCanvas(img, opts.rotate || 0);
+                    const { sx, sy, sw, sh } = computeCropRect(
+                        rotCanvas.width, rotCanvas.height,
+                        cropMode,
+                        opts.zoom || 1,
+                        opts.panX || 0,
+                        opts.panY || 0
+                    );
 
                     let width = sw;
                     let height = sh;
@@ -7611,6 +8878,8 @@
                         width = Math.round(width * (maxHeight / height));
                         height = maxHeight;
                     }
+                    width = Math.max(1, Math.round(width));
+                    height = Math.max(1, Math.round(height));
 
                     const canvas = document.createElement('canvas');
                     canvas.width = width;
@@ -7622,7 +8891,7 @@
                     if (canNativeFilter) {
                         ctx.filter = filterCss;
                     }
-                    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
+                    ctx.drawImage(rotCanvas, sx, sy, sw, sh, 0, 0, width, height);
                     if (canNativeFilter) {
                         ctx.filter = 'none';
                     } else if (filterMode !== 'none') {
@@ -7679,7 +8948,13 @@
                     IMG_MAX_PX,
                     IMG_QUALITY,
                     state.uploadCrop,
-                    state.uploadFilter
+                    state.uploadFilter,
+                    {
+                        zoom: state.uploadZoom,
+                        panX: state.uploadPanX,
+                        panY: state.uploadPanY,
+                        rotate: state.uploadRotate
+                    }
                 );
 
                 postBtn.textContent = 'Wird hochgeladen...';
@@ -7703,6 +8978,8 @@
                 const now = new Date();
                 const tagEl = document.getElementById('uploadTagInput');
                 const rawTag = tagEl ? tagEl.value.trim().slice(0, 35) : '';
+                const taggedSnapshot = [...(state.uploadTaggedUsers || [])];
+
                 const postData = {
                     user_id: state.currentUser.id,
                     username: state.currentUser.username,
@@ -7717,27 +8994,47 @@
                     is_camera: selectedIsCamera
                 };
                 if (rawTag) postData.tag = rawTag;
+                if (taggedSnapshot.length > 0) postData.tagged_users = taggedSnapshot;
 
-                let { error: insertError } = await supabaseClient
+                let { data: insertedPost, error: insertError } = await supabaseClient
                     .from('posts')
-                    .insert([postData]);
+                    .insert([postData])
+                    .select('id')
+                    .single();
 
-                // Falls Spalte 'tag' in Supabase noch nicht angelegt wurde, sauber ohne Tag erneut versuchen
+                // Fallback, falls Spalte tagged_users oder tag in Supabase noch nicht angelegt wurde
+                if (insertError && postData.tagged_users && String(insertError.message || '').toLowerCase().includes('tagged_users')) {
+                    delete postData.tagged_users;
+                    const retry = await supabaseClient.from('posts').insert([postData]).select('id').single();
+                    insertedPost = retry.data;
+                    insertError = retry.error;
+                }
                 if (insertError && postData.tag && String(insertError.message || '').toLowerCase().includes('tag')) {
                     delete postData.tag;
-                    const retry = await supabaseClient.from('posts').insert([postData]);
+                    const retry = await supabaseClient.from('posts').insert([postData]).select('id').single();
+                    insertedPost = retry.data;
                     insertError = retry.error;
                 }
 
                 if (insertError) throw insertError;
+
+                if (insertedPost && insertedPost.id) {
+                    notifyTaggedAndMentionedUsers(insertedPost.id, taggedSnapshot, postData.caption);
+                }
 
                 await loadPostsFromSupabase();
 
                 revokeSelectedPreview();
                 selectedFile = null;
                 selectedIsCamera = false;
+                cropSourceImg = null;
                 state.uploadCrop = 'original';
                 state.uploadFilter = 'none';
+                state.uploadZoom = 1;
+                state.uploadPanX = 0;
+                state.uploadPanY = 0;
+                state.uploadRotate = 0;
+                state.uploadTaggedUsers = [];
                 showToast('Wochenfoto gepostet! 🎉');
                 switchView('feed');
             } catch (error) {
@@ -8387,7 +9684,20 @@
             document.getElementById('editCaptionCounter').textContent = textarea.value.length;
             textarea.oninput = () => {
                 document.getElementById('editCaptionCounter').textContent = textarea.value.length;
+                handleCaptionMentionInput(textarea, 'editCaptionMentionDropdown');
             };
+
+            const tagInput = document.getElementById('editTagInput');
+            if (tagInput) tagInput.value = post.tag || '';
+
+            state.editTaggedUsers = Array.isArray(post.taggedUsers)
+                ? post.taggedUsers.map(u => ({ id: String(u.id), username: u.username, display_name: u.display_name || u.username }))
+                : [];
+            const peopleInput = document.getElementById('editPeopleTagInput');
+            if (peopleInput) peopleInput.value = '';
+            const peopleDd = document.getElementById('editPeopleTagDropdown');
+            if (peopleDd) { peopleDd.innerHTML = ''; peopleDd.classList.remove('open'); }
+            renderTaggedPeopleChips('edit');
 
             const modal = document.getElementById('editCaptionModal');
             const wasOpen = modal.classList.contains('open');
@@ -8398,6 +9708,11 @@
 
         function closeEditCaptionModal() {
             document.getElementById('editCaptionModal').classList.remove('open');
+            ['editCaptionMentionDropdown', 'editPeopleTagDropdown'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.innerHTML = ''; el.classList.remove('open'); }
+            });
+            state.editTaggedUsers = [];
             currentEditPostId = null;
         }
 
@@ -8409,30 +9724,59 @@
             }
 
             const post = getPostById(currentEditPostId);
-            if (!post || newCaption === post.caption) {
+            if (!post) {
                 closeEditCaptionModal();
                 return;
             }
+
+            const tagEl = document.getElementById('editTagInput');
+            const newTag = tagEl ? tagEl.value.trim().slice(0, 35) : (post.tag || '');
+            const newTagged = [...(state.editTaggedUsers || [])];
+            const prevTaggedIds = new Set((post.taggedUsers || []).map(u => String(u.id)));
 
             const btn = document.getElementById('saveEditCaptionBtn');
             btn.disabled = true;
             btn.textContent = 'Speichert...';
 
             try {
-                const { error } = await supabaseClient
+                const payload = {
+                    caption: newCaption || 'Mein Wochenfoto 📸',
+                    tag: newTag || null,
+                    tagged_users: newTagged
+                };
+
+                let { error } = await supabaseClient
                     .from('posts')
-                    .update({ caption: newCaption })
+                    .update(payload)
                     .eq('id', currentEditPostId);
+
+                if (error && String(error.message || '').toLowerCase().includes('tagged_users')) {
+                    delete payload.tagged_users;
+                    const retry = await supabaseClient.from('posts').update(payload).eq('id', currentEditPostId);
+                    error = retry.error;
+                }
+                if (error && String(error.message || '').toLowerCase().includes('tag')) {
+                    delete payload.tag;
+                    const retry = await supabaseClient.from('posts').update(payload).eq('id', currentEditPostId);
+                    error = retry.error;
+                }
                 if (error) throw error;
 
-                updatePostInState(currentEditPostId, (p) => { p.caption = newCaption; });
-                showToast('Text erfolgreich geändert! ✏️');
+                updatePostInState(currentEditPostId, (p) => {
+                    p.caption = payload.caption;
+                    p.tag = newTag;
+                    p.taggedUsers = newTagged;
+                });
+
+                notifyTaggedAndMentionedUsers(currentEditPostId, newTagged, payload.caption, prevTaggedIds);
+
+                showToast('Beitrag aktualisiert! ✏️');
                 closeEditCaptionModal();
                 renderFeed();
                 if (state.currentView === 'profile') renderProfile();
             } catch (error) {
                 console.error('Fehler beim Bearbeiten:', error);
-                showToast('Fehler beim Ändern des Textes.');
+                showToast('Fehler beim Speichern.');
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Speichern';
@@ -8840,6 +10184,7 @@
             revokeSelectedPreview();
             revokeAvatarPreview();
             selectedFile = null;
+            cropSourceImg = null;
             selectedIsCamera = false;
             selectedAvatarFile = null;
 
@@ -8851,8 +10196,10 @@
             state.closeFriends = new Set();
             state.followingProfiles = [];
             state.reactionsByPost = {};
+            state.reactionDetailsByPost = {};
             state.feedFilter = 'all';
             state.profileTab = 'grid';
+            state.mosaicYear = new Date().getFullYear();
             state.lastProfileContext = null;
             state.chatReplyPost = null;
             state.suggestedUsers = [];
@@ -8860,6 +10207,14 @@
             state.currentCommentsList = [];
             state.uploadCrop = 'original';
             state.uploadFilter = 'none';
+            state.uploadZoom = 1;
+            state.uploadPanX = 0;
+            state.uploadPanY = 0;
+            state.uploadRotate = 0;
+            state.uploadTaggedUsers = [];
+            state.editTaggedUsers = [];
+            state.wrappedYear = null;
+            state.wrappedSlide = 0;
             state.weeklyReminderOptIn = true;
             state.pushEnabled = false;
             state.pushBusy = false;
@@ -8878,7 +10233,7 @@
             updateUploadNavIndicator();
 
             // Alle offenen Modals & Badges zurücksetzen
-            ['notificationsModal', 'searchModal', 'usersModal', 'postModal', 'commentsModal', 'chatModal', 'editProfileModal', 'editCaptionModal', 'nudgeModal', 'lightboxModal', 'adminModal', 'legalModal']
+            ['notificationsModal', 'searchModal', 'usersModal', 'postModal', 'commentsModal', 'chatModal', 'editProfileModal', 'editCaptionModal', 'nudgeModal', 'lightboxModal', 'adminModal', 'legalModal', 'wrappedModal']
                 .forEach(id => {
                     const el = document.getElementById(id);
                     if (el) el.classList.remove('open');
@@ -9430,6 +10785,17 @@
 
         function formatChatBubbleHtml(rawContent) {
             const text = String(rawContent || '');
+            if (text.startsWith('📷IMG:')) {
+                const nlIdx = text.indexOf('\n');
+                const rawUrl = (nlIdx >= 0 ? text.slice(6, nlIdx) : text.slice(6)).trim();
+                const restText = nlIdx >= 0 ? text.slice(nlIdx + 1).trim() : '';
+                const safeImg = sanitizeUrl(rawUrl);
+                if (safeImg) {
+                    const safeAttr = escapeHTML(safeImg);
+                    const captionHtml = restText ? `<div style="margin-top: 6px;">${escapeHTML(restText)}</div>` : '';
+                    return `<img class="chat-msg-photo" src="${safeAttr}" alt="Chat-Foto" loading="lazy" data-img-url="${safeAttr}" onclick="openLightboxImageUrl(this.dataset.imgUrl, 'Chat-Foto', '')">${captionHtml}`;
+                }
+            }
             const match = text.match(/^📸\s*\[(KW \d+)\](?:\s*\n)?([\s\S]*)$/);
             if (match) {
                 const kw = match[1];
@@ -9650,6 +11016,123 @@
             }
         }
 
+        async function handleChatPhotoSelect(e) {
+            const inputEl = e.target;
+            const file = inputEl && inputEl.files && inputEl.files[0];
+            if (inputEl) inputEl.value = '';
+            if (!file || !state.currentUser) return;
+
+            if (!file.type || !file.type.startsWith('image/')) {
+                showToast('Bitte wähle ein Bild aus.');
+                return;
+            }
+            if (file.size > 15 * 1024 * 1024) {
+                showToast('Foto ist zu groß (max. 15 MB).');
+                return;
+            }
+
+            const photoBtn = document.getElementById('chatPhotoBtn');
+            if (photoBtn && photoBtn.disabled) return;
+            if (photoBtn) photoBtn.disabled = true;
+
+            try {
+                // Neue Konversation erst bei erster Nachricht anlegen
+                if (!state.currentConversationId && state.pendingPartner) {
+                    const { data: newConv, error: convErr } = await supabaseClient
+                        .from('conversations')
+                        .insert([{ participant_1: state.currentUser.id, participant_2: state.pendingPartner.id }])
+                        .select('id')
+                        .single();
+                    if (convErr) throw convErr;
+                    state.currentConversationId = newConv.id;
+                    state.pendingPartner = null;
+                    subscribeToMessages(state.currentConversationId);
+                }
+
+                if (!state.currentConversationId) return;
+
+                showToast('Foto wird gesendet…');
+                const compressedBlob = await compressImage(file, 960, 960, 0.80);
+                const filePath = `chat/${state.currentConversationId}/${Date.now()}.jpg`;
+
+                const { error: uploadErr } = await supabaseClient.storage
+                    .from('wicture-images')
+                    .upload(filePath, compressedBlob, { contentType: 'image/jpeg', upsert: false });
+                if (uploadErr) throw uploadErr;
+
+                const { data: publicUrlData } = supabaseClient.storage
+                    .from('wicture-images')
+                    .getPublicUrl(filePath);
+                const imageUrl = publicUrlData && publicUrlData.publicUrl;
+                if (!imageUrl) throw new Error('Öffentliche Bild-URL konnte nicht erzeugt werden.');
+
+                const msgContent = `📷IMG:${imageUrl}`;
+                const now = new Date();
+
+                const { data: insertedMsg, error: msgErr } = await supabaseClient
+                    .from('messages')
+                    .insert([{
+                        conversation_id: state.currentConversationId,
+                        sender_id: state.currentUser.id,
+                        content: msgContent,
+                        is_read: false
+                    }])
+                    .select('id')
+                    .single();
+                if (msgErr) throw msgErr;
+
+                const container = document.getElementById('chatMessages');
+                const emptyState = document.getElementById('chatEmptyState');
+                if (emptyState) emptyState.remove();
+
+                const todayStr = now.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                const dividers = container.querySelectorAll('.msg-date-divider');
+                const lastDivider = dividers.length ? dividers[dividers.length - 1].textContent : '';
+                if (lastDivider !== todayStr) {
+                    const divEl = document.createElement('div');
+                    divEl.className = 'msg-date-divider';
+                    divEl.textContent = todayStr;
+                    container.appendChild(divEl);
+                }
+
+                const timeStr = now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+                const msgId = insertedMsg && insertedMsg.id ? String(insertedMsg.id) : '';
+                const bubbleEl = document.createElement('div');
+                bubbleEl.className = 'msg-bubble sent';
+                if (msgId) bubbleEl.setAttribute('data-msg-bubble', msgId);
+                bubbleEl.innerHTML = formatChatBubbleHtml(msgContent);
+
+                const timeEl = document.createElement('span');
+                timeEl.className = 'msg-time sent';
+                if (msgId) timeEl.setAttribute('data-msg-time', msgId);
+                timeEl.innerHTML = renderChatMetaHtml(timeStr, true, false, msgId);
+
+                container.appendChild(bubbleEl);
+                container.appendChild(timeEl);
+                container.scrollTop = container.scrollHeight;
+
+                await supabaseClient
+                    .from('conversations')
+                    .update({ last_message: '📷 Foto', last_message_at: now.toISOString() })
+                    .eq('id', state.currentConversationId);
+            } catch (err) {
+                console.error('Chat-Foto Fehler:', err);
+                const msg = String((err && err.message) || '');
+                if (/row-level security|policy|403/i.test(msg)) {
+                    showToast('Chat-Fotos müssen zuerst im Supabase-SQL freigeschaltet werden.');
+                } else {
+                    showToast('Foto konnte nicht gesendet werden.');
+                }
+            } finally {
+                if (photoBtn) photoBtn.disabled = false;
+            }
+        }
+
+        const chatPhotoInputEl = document.getElementById('chatPhotoInput');
+        if (chatPhotoInputEl) {
+            chatPhotoInputEl.addEventListener('change', handleChatPhotoSelect);
+        }
+
         function handleChatKeydown(e) {
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
@@ -9790,7 +11273,7 @@
             window.addEventListener('touchstart', (e) => {
                 if (refreshing || state.currentView !== 'feed' || !state.isAuthenticated) return;
                 if (window.scrollY > 2) return;
-                if (document.querySelector('.search-modal.open, .comments-modal.open, .chat-modal.open, .dialog-backdrop.open, .lightbox-modal.open')) return;
+                if (document.querySelector('.search-modal.open, .comments-modal.open, .chat-modal.open, .dialog-backdrop.open, .lightbox-modal.open, .wrapped-modal.open')) return;
                 startY = e.touches[0].clientY;
                 pulling = true;
             }, { passive: true });

@@ -1,5 +1,5 @@
 // sw.js - Service Worker für Wicture PWA
-const CACHE_NAME = 'wicture-shell-v10';
+const CACHE_NAME = 'wicture-shell-v11';
 const SHELL_ASSETS = [
     './',
     './index.html',

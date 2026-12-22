@@ -1,11 +1,30 @@
 // sw.js - Service Worker für Wicture PWA
-const CACHE_NAME = 'wicture-shell-v11';
+const CACHE_NAME = 'wicture-shell-v12';
+const IMAGE_CACHE_NAME = 'wicture-images-v1';
+const MAX_IMAGE_CACHE_ENTRIES = 80;
+const SUPABASE_STORAGE_PREFIX = 'https://rkmsomwlhlsxfoqueyza.supabase.co/storage/v1/object/public/wicture-images/';
+
 const SHELL_ASSETS = [
     './',
     './index.html',
+    './styles.css?v=12',
+    './app.js?v=12',
     './manifest.json',
+    './icon-192.png',
+    './icon-512.png',
+    './icon-maskable-512.png',
     './icon.png'
 ];
+
+async function trimImageCache(cache) {
+    try {
+        const keys = await cache.keys();
+        if (keys.length > MAX_IMAGE_CACHE_ENTRIES) {
+            const overflow = keys.length - MAX_IMAGE_CACHE_ENTRIES;
+            await Promise.all(keys.slice(0, overflow).map((req) => cache.delete(req)));
+        }
+    } catch (e) {}
+}
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
@@ -20,7 +39,7 @@ self.addEventListener('activate', (event) => {
         caches.keys()
             .then((keys) => Promise.all(
                 keys
-                    .filter((key) => key !== CACHE_NAME)
+                    .filter((key) => key !== CACHE_NAME && key !== IMAGE_CACHE_NAME)
                     .map((key) => caches.delete(key))
             ))
             .then(() => self.clients.claim())
@@ -29,14 +48,31 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
     const { request } = event;
-
-    // Nur GET-Anfragen der eigenen Origin abfangen;
-    // Supabase-API, Realtime & externe CDNs direkt durchlassen
     if (request.method !== 'GET') return;
+
+    // 1) Unveränderliche Wicture-Fotos & Avatare aus Supabase Storage: Cache-First
+    if (request.url.startsWith(SUPABASE_STORAGE_PREFIX)) {
+        event.respondWith(
+            caches.open(IMAGE_CACHE_NAME).then((cache) =>
+                cache.match(request).then((cached) => {
+                    if (cached) return cached;
+                    return fetch(request).then((response) => {
+                        if (response && (response.ok || response.type === 'opaque')) {
+                            cache.put(request, response.clone()).then(() => trimImageCache(cache));
+                        }
+                        return response;
+                    });
+                })
+            )
+        );
+        return;
+    }
+
+    // 2) Alle anderen fremden Origins (Supabase REST/Auth/Realtime, CDNs) direkt durchlassen
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
-    // Navigation / HTML: Network-First mit Cache-Fallback
+    // 3) Navigation / HTML: Network-First mit Cache-Fallback
     if (request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
         event.respondWith(
             fetch(request)
@@ -52,7 +88,7 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Statische Assets (Icons, Manifest): Cache-First mit Hintergrund-Update
+    // 4) Statische Assets (CSS, JS, Icons, Manifest): Cache-First mit Hintergrund-Update
     event.respondWith(
         caches.match(request).then((cached) => {
             const networkFetch = fetch(request).then((response) => {
@@ -84,8 +120,8 @@ self.addEventListener('push', (event) => {
     event.waitUntil(
         self.registration.showNotification(data.title, {
             body: data.body,
-            icon: './icon.png',
-            badge: './icon.png',
+            icon: './icon-192.png',
+            badge: './icon-192.png',
             tag: data.tag || 'wicture-general',
             renotify: true,
             data: { url: data.url || './' }

@@ -1,5 +1,5 @@
 // sw.js - Service Worker für Wicture PWA
-const CACHE_NAME = 'wicture-shell-v12';
+const CACHE_NAME = 'wicture-shell-v13';
 const IMAGE_CACHE_NAME = 'wicture-images-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 80;
 const SUPABASE_STORAGE_PREFIX = 'https://rkmsomwlhlsxfoqueyza.supabase.co/storage/v1/object/public/wicture-images/';
@@ -7,8 +7,8 @@ const SUPABASE_STORAGE_PREFIX = 'https://rkmsomwlhlsxfoqueyza.supabase.co/storag
 const SHELL_ASSETS = [
     './',
     './index.html',
-    './styles.css?v=12',
-    './app.js?v=12',
+    './styles.css?v=13',
+    './app.js?v=13',
     './manifest.json',
     './icon-192.png',
     './icon-512.png',

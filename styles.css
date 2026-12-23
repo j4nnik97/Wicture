@@ -3592,3 +3592,69 @@ body {
     font-size: 13px;
     font-weight: 600;
 }
+
+/* Seasonal Winter / Christmas Edition (Dec 1 – Jan 6) */
+.snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 150;
+    opacity: 0;
+    transition: opacity 500ms ease;
+}
+
+.snow-canvas.active {
+    opacity: 1;
+}
+
+.snow-toggle-btn {
+    color: var(--color-text-secondary);
+    opacity: 0.55;
+    transition: color 180ms ease, opacity 180ms ease, transform 180ms ease;
+}
+
+.snow-toggle-btn.snow-on {
+    color: var(--color-primary);
+    opacity: 1;
+}
+
+.snow-toggle-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+body.festive-season .header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(46, 125, 91, 0.55), rgba(217, 155, 58, 0.72), rgba(30, 123, 136, 0.55));
+    pointer-events: none;
+}
+
+body.festive-season .weekly-banner {
+    border-color: rgba(217, 155, 58, 0.28);
+}
+
+.festive-ribbon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    padding: 0 0 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+    letter-spacing: 0.01em;
+}
+
+.festive-ribbon-icon {
+    font-size: 14px;
+    line-height: 1;
+    flex-shrink: 0;
+}

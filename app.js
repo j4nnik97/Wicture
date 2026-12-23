@@ -288,7 +288,7 @@ function renderHeaderWeekPill() {
     const pill = document.getElementById('headerWeekPill');
     if (!pill) return;
     const { week } = getISOWeekInfo(new Date());
-    pill.textContent = `KW ${week}`;
+    pill.textContent = getFestiveSeasonInfo().active ? `KW ${week} ❄️` : `KW ${week}`;
 }
 
 function updateUploadNavIndicator() {
@@ -1040,10 +1040,15 @@ function renderWeeklyBanner() {
     checkWeeklyLimit();
     const { week } = getISOWeekInfo(new Date());
     const prompt = getWeeklyPrompt();
+    const festive = getFestiveSeasonInfo();
+    const festiveRibbonHtml = festive.active
+        ? `<div class="festive-ribbon"><span class="festive-ribbon-icon" aria-hidden="true">${festive.icon}</span><span>${escapeHTML(festive.ribbonText)}</span></div>`
+        : '';
 
     if (state.weeklyPostDone) {
         const myPost = getMyPostThisWeek();
         banner.innerHTML = `
+            ${festiveRibbonHtml}
             <div class="weekly-banner-top">
                 <div class="weekly-icon posted">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1061,6 +1066,7 @@ function renderWeeklyBanner() {
         `;
     } else {
         banner.innerHTML = `
+            ${festiveRibbonHtml}
             <div class="weekly-banner-top">
                 <div class="weekly-icon can-post">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -7246,6 +7252,218 @@ function openChatFromBtn(btn) {
     }, { passive: true });
 })();
 
+// --- Seasonal Winter / Christmas Edition (Dec 1 – Jan 6) ---
+const festiveSnowState = {
+    active: false,
+    running: false,
+    rafId: null,
+    flakes: [],
+    width: 0,
+    height: 0,
+    dpr: 1,
+    initialized: false
+};
+
+function getFestiveSeasonInfo(date = new Date()) {
+    const month = date.getMonth(); // 0=Jan, 11=Dec
+    const day = date.getDate();
+    const isFestive = (month === 11) || (month === 0 && day <= 6);
+    if (!isFestive) return { active: false, icon: '', ribbonText: '' };
+
+    if (month === 11 && day >= 24 && day <= 26) {
+        return {
+            active: true,
+            icon: '🎄',
+            ribbonText: 'Frohe Weihnachten! Ein ruhiger Moment für dich & deine Liebsten.'
+        };
+    }
+    if (month === 0 && day <= 6) {
+        return {
+            active: true,
+            icon: '✨',
+            ribbonText: 'Frohes neues Jahr – willkommen in den 52 neuen Wochen!'
+        };
+    }
+    return {
+        active: true,
+        icon: '🎄',
+        ribbonText: 'Schöne Weihnachtszeit – fang deinen ruhigen Wintermoment ein.'
+    };
+}
+
+function isDarkModeActive() {
+    const root = document.documentElement;
+    if (root.dataset.theme === 'dark') return true;
+    if (root.dataset.theme === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function createSnowFlake(width, height, randomY = false) {
+    return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -8 - Math.random() * 24,
+        r: 1.4 + Math.random() * 2.1,
+        vy: 0.28 + Math.random() * 0.44,
+        drift: 0.18 + Math.random() * 0.26,
+        phase: Math.random() * Math.PI * 2,
+        phaseSpeed: 0.006 + Math.random() * 0.008,
+        alpha: 0.35 + Math.random() * 0.4
+    };
+}
+
+function resizeSnowCanvas() {
+    const canvas = document.getElementById('snowCanvas');
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    festiveSnowState.width = width;
+    festiveSnowState.height = height;
+    festiveSnowState.dpr = dpr;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+
+    const targetCount = width < 640 ? 20 : 30;
+    if (festiveSnowState.flakes.length === 0) {
+        for (let i = 0; i < targetCount; i++) {
+            festiveSnowState.flakes.push(createSnowFlake(width, height, true));
+        }
+    } else if (festiveSnowState.flakes.length > targetCount) {
+        festiveSnowState.flakes.length = targetCount;
+    } else {
+        while (festiveSnowState.flakes.length < targetCount) {
+            festiveSnowState.flakes.push(createSnowFlake(width, height, true));
+        }
+    }
+}
+
+function stopFestiveSnowLoop() {
+    festiveSnowState.running = false;
+    if (festiveSnowState.rafId !== null) {
+        cancelAnimationFrame(festiveSnowState.rafId);
+        festiveSnowState.rafId = null;
+    }
+}
+
+function stepFestiveSnow() {
+    if (!festiveSnowState.running || !festiveSnowState.active) return;
+    const canvas = document.getElementById('snowCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const { width, height, dpr, flakes } = festiveSnowState;
+    const dark = isDarkModeActive();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += f.phaseSpeed;
+        f.y += f.vy;
+        f.x += Math.sin(f.phase) * f.drift;
+
+        if (f.y > height + 10) {
+            flakes[i] = createSnowFlake(width, height, false);
+            continue;
+        }
+        if (f.x < -10) f.x = width + 10;
+        if (f.x > width + 10) f.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        if (dark) {
+            ctx.fillStyle = `rgba(235, 245, 248, ${f.alpha.toFixed(2)})`;
+            ctx.fill();
+        } else {
+            ctx.fillStyle = `rgba(116, 165, 178, ${(f.alpha * 0.62).toFixed(2)})`;
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, Math.max(0.8, f.r * 0.55), 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${(f.alpha * 0.92).toFixed(2)})`;
+            ctx.fill();
+        }
+    }
+
+    festiveSnowState.rafId = requestAnimationFrame(stepFestiveSnow);
+}
+
+function startFestiveSnowLoop() {
+    if (!festiveSnowState.active || festiveSnowState.running || document.hidden) return;
+    resizeSnowCanvas();
+    festiveSnowState.running = true;
+    festiveSnowState.rafId = requestAnimationFrame(stepFestiveSnow);
+}
+
+function updateSnowUiState() {
+    const canvas = document.getElementById('snowCanvas');
+    const btn = document.getElementById('snowToggleBtn');
+    if (canvas) {
+        canvas.classList.toggle('active', festiveSnowState.active);
+        if (!festiveSnowState.active) {
+            const ctx = canvas.getContext('2d');
+            if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+    if (btn) {
+        btn.classList.toggle('snow-on', festiveSnowState.active);
+        btn.setAttribute('aria-pressed', festiveSnowState.active ? 'true' : 'false');
+    }
+}
+
+function toggleFestiveSnow() {
+    if (!getFestiveSeasonInfo().active) return;
+    festiveSnowState.active = !festiveSnowState.active;
+    try {
+        localStorage.setItem('wicture_snow_disabled', festiveSnowState.active ? '0' : '1');
+    } catch (e) {}
+    updateSnowUiState();
+    if (festiveSnowState.active) {
+        startFestiveSnowLoop();
+        showToast('Schneefall an ❄️');
+    } else {
+        stopFestiveSnowLoop();
+        showToast('Schneefall pausiert');
+    }
+}
+
+function initFestiveTheme() {
+    const info = getFestiveSeasonInfo();
+    const btn = document.getElementById('snowToggleBtn');
+    if (!info.active) {
+        document.body.classList.remove('festive-season');
+        if (btn) btn.hidden = true;
+        return;
+    }
+
+    document.body.classList.add('festive-season');
+    if (btn) btn.hidden = false;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let storedPref = null;
+    try { storedPref = localStorage.getItem('wicture_snow_disabled'); } catch (e) {}
+    festiveSnowState.active = storedPref === null ? !prefersReduced : storedPref !== '1';
+    updateSnowUiState();
+
+    if (!festiveSnowState.initialized) {
+        festiveSnowState.initialized = true;
+        window.addEventListener('resize', () => {
+            if (festiveSnowState.active) resizeSnowCanvas();
+        }, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopFestiveSnowLoop();
+            } else if (festiveSnowState.active) {
+                startFestiveSnowLoop();
+            }
+        });
+    }
+
+    if (festiveSnowState.active) {
+        startFestiveSnowLoop();
+    }
+}
+
 // --- App Start & Auth Listener ---
 supabaseClient.auth.onAuthStateChange((event) => {
     if (event === 'PASSWORD_RECOVERY') {
@@ -7255,6 +7473,7 @@ supabaseClient.auth.onAuthStateChange((event) => {
     }
 });
 
+initFestiveTheme();
 initApp();
 
 // --- PWA Service Worker ---
